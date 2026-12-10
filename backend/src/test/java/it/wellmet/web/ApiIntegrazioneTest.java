@@ -219,4 +219,15 @@ class ApiIntegrazioneTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].medico").value("Dott.ssa Elena Ferri"));
     }
+
+    @Test
+    @DisplayName("Documentazione OpenAPI pubblica, con le risposte di errore di ogni operazione")
+    void documentazioneApi() throws Exception {
+        JsonNode specifica = leggi(get("/v3/api-docs"));
+        JsonNode prenota = specifica.at("/paths/~1api~1paziente~1appuntamenti/post/responses");
+        assertThat(prenota.fieldNames()).toIterable().containsExactly("201", "400", "401", "403", "404", "409");
+        assertThat(specifica.at("/components/schemas/Problema/properties/detail").isMissingNode()).isFalse();
+
+        mvc.perform(get("/v3/api-docs.yaml")).andExpect(status().isOk());
+    }
 }
