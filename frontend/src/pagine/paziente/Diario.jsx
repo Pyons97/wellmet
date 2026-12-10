@@ -9,6 +9,12 @@ import GraficoParametro from '../../componenti/GraficoParametro.jsx'
 const nuovoModulo = () => ({ gruppo: 'PRESSIONE', valore: '', valore2: '', quando: f.isoDataOra(new Date()), note: '' })
 
 /** Diario della salute: registrazione dei parametri e andamento nel tempo. */
+/** Descrive i limiti di una soglia: "tra 90 e 140", "almeno 70" oppure "non oltre 140". */
+function intervallo({ minimo, massimo }) {
+  if (minimo != null && massimo != null) return `tra ${f.numero(minimo)} e ${f.numero(massimo)}`
+  return minimo != null ? `almeno ${f.numero(minimo)}` : `non oltre ${f.numero(massimo)}`
+}
+
 export default function Diario() {
   const misurazioni = useDati('/paziente/misurazioni')
   const soglie = useDati('/paziente/soglie')
@@ -63,7 +69,7 @@ export default function Diario() {
         sottotitolo="Registra i tuoi valori: i medici che ti seguono vedono l'andamento e vengono avvisati se qualcosa non va" />
       <Errore messaggio={misurazioni.errore} />
 
-      <div className="griglia" style={{ gridTemplateColumns: 'minmax(0, 2fr) minmax(280px, 1fr)' }}>
+      <div className="griglia griglia-diario">
         <div className="card">
           <div className="card-titolo"><h2>Andamento</h2></div>
           {misurazioni.caricamento ? <Caricamento /> : presenti.length === 0 ? (
@@ -82,11 +88,7 @@ export default function Diario() {
               {soglieGruppo.length > 0 && (
                 <p className="piccolo tenue mt">
                   Obiettivi indicati dai tuoi medici:{' '}
-                  {soglieGruppo.map((s) => (
-                    <span key={s.tipo + s.medico}>
-                      {s.etichetta.toLowerCase()} {s.minimo != null && `da ${f.numero(s.minimo)}`} {s.massimo != null && `fino a ${f.numero(s.massimo)}`} {s.unita} ({s.medico}).{' '}
-                    </span>
-                  ))}
+                  {soglieGruppo.map((s) => `${s.etichetta.toLowerCase()} ${intervallo(s)} ${s.unita} (${s.medico})`).join('; ')}.
                 </p>
               )}
             </>
