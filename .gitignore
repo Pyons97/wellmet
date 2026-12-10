@@ -1,0 +1,16 @@
+# Backend (Maven)
+backend/target/
+
+# Frontend (Node/Vite)
+frontend/node_modules/
+frontend/dist/
+
+# IDE e sistema operativo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Impostazioni locali
+.claude/

@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: wellmet
+  datasource:
+    # Database H2 in memoria: si crea all'avvio e viene popolato con dati dimostrativi.
+    # In produzione si sostituirebbe con PostgreSQL cambiando solo questa sezione.
+    url: jdbc:h2:mem:wellmet;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+wellmet:
+  jwt:
+    # Chiave di firma dei token (HMAC-SHA256). Solo per sviluppo: in produzione
+    # va passata tramite variabile d'ambiente WELLMET_JWT_SECRET.
+    secret: ${WELLMET_JWT_SECRET:wellmet-dev-secret-key-da-cambiare-in-produzione-0123456789}
+    durata-minuti: 480
+  cors:
+    origini-consentite: http://localhost:5173
+  demo:
+    carica-dati: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
