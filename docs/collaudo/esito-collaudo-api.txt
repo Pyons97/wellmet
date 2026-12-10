@@ -1,0 +1,68 @@
+OK   Registrazione con dati non validi -> 400 con dettaglio dei campi
+OK   Registrazione valida -> 201 e token
+OK   Email già registrata -> 409
+OK   Codice fiscale già registrato -> 409
+OK   Data di nascita futura -> 400
+OK   Login con email in maiuscolo funziona
+OK   Login utente inesistente -> 401 con messaggio generico
+OK   Token manomesso -> 401
+OK   Profilo /auth/me
+OK   Elenco specialità
+OK   Filtro medici per specialità
+OK   Fasce di un medico inesistente -> 404
+OK   Intervallo di date invertito -> 400
+OK   Data in formato errato -> 400
+OK   Fasce libere solo future e non prenotate
+OK   Elenco parametri monitorabili
+OK   Prenotazione -> 201
+OK   Motivo ripulito dagli spazi
+OK   Stessa fascia prenotata da un altro paziente -> 409
+OK   Due visite sovrapposte per lo stesso paziente -> 409
+OK   Fascia inesistente -> 404
+OK   Prenotazione senza fascia -> 400
+OK   JSON malformato -> 400
+OK   Annullare l'appuntamento di un altro paziente -> 404
+OK   Annullamento con più di 24 ore di anticipo -> 200
+OK   La fascia annullata torna libera
+OK   Annullare due volte -> 409
+OK   Fascia annullata di nuovo prenotabile
+OK   Prenotazione entro 24 ore -> non annullabile
+OK   Annullamento a meno di 24 ore -> 409
+OK   Misurazione valida -> 201
+OK   Valore non plausibile -> 400
+OK   Data di rilevazione futura -> 400
+OK   Tipo di parametro inesistente -> 400
+OK   Misurazione senza valore -> 400
+OK   Diario filtrato per tipo
+OK   Apertura di 3 fasce da 20 minuti -> 201
+OK   Fasce sovrapposte saltate: create solo le 3 nuove
+OK   Orari tutti già coperti -> 409
+OK   Disponibilità in data passata -> 400
+OK   Ora di fine precedente all'inizio -> 400
+OK   Durata inferiore a 10 minuti -> 400
+OK   Eliminare la fascia di un altro medico -> 404
+OK   Eliminare una fascia libera -> 204
+OK   Eliminare una fascia prenotata di un altro medico -> 404
+OK   Eliminare una fascia prenotata -> 409
+OK   Agenda con intervallo invertito -> 400
+OK   Referto per una visita futura -> 409
+OK   Referto sull'appuntamento di un altro medico -> 404
+OK   Referto senza diagnosi -> 400
+OK   Un paziente non vede i referti di un altro -> 404
+OK   Il paziente apre il proprio referto
+OK   Pazienti ordinati per avvisi da leggere
+OK   Soglia con minimo maggiore del massimo -> 400
+OK   Rimuovere una soglia che ha generato avvisi -> 400
+OK   Nuova soglia solo massima
+OK   Rimozione di una soglia senza avvisi
+OK   Soglie di un paziente non in cura -> 404
+OK   Valore sotto la soglia minima -> fuori soglia
+OK   Avviso generato con messaggio chiaro
+OK   Segnare l'avviso di un altro medico -> 404
+OK   Avviso segnato come letto
+OK   Un medico senza soglie non riceve avvisi
+OK   Paziente sull'area medico -> 403
+OK   Medico sull'area paziente -> 403
+OK   Catalogo senza token -> 401
+
+66/66 verifiche superate

@@ -1,0 +1,2179 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WellMet API",
+    "description": "API REST della piattaforma WellMet del Centro Medico Aurora.\nPer provare gli endpoint protetti: eseguire POST /api/auth/login con un account dimostrativo,\ncopiare il token restituito e incollarlo nel pulsante \"Authorize\".\nGli errori sono restituiti nel formato Problem Details (RFC 9457).",
+    "contact": {
+      "name": "Centro Medico Aurora"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "2. Catalogo",
+      "description": "Specialità, medici, disponibilità e parametri di salute gestiti"
+    },
+    {
+      "name": "4. Area medico",
+      "description": "Agenda, disponibilità, referti e monitoraggio dei pazienti (ruolo MEDICO)"
+    },
+    {
+      "name": "1. Autenticazione",
+      "description": "Accesso, registrazione dei pazienti e profilo dell'utente"
+    },
+    {
+      "name": "3. Area paziente",
+      "description": "Prenotazioni, referti e diario della salute (ruolo PAZIENTE)"
+    }
+  ],
+  "paths": {
+    "/api/medico/pazienti/{id}/soglie": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Soglie di allerta che ho impostato per il paziente",
+        "operationId": "soglie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SogliaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Imposta, modifica o rimuove le soglie di allerta per il paziente",
+        "operationId": "aggiornaSoglie",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SogliaDto"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SogliaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/paziente/misurazioni": {
+      "get": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "Il mio diario della salute, filtrabile per parametro",
+        "operationId": "misurazioni",
+        "parameters": [
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PRESSIONE_SISTOLICA",
+                "PRESSIONE_DIASTOLICA",
+                "FREQUENZA_CARDIACA",
+                "GLICEMIA",
+                "PESO",
+                "SATURAZIONE",
+                "TEMPERATURA"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MisurazioneDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "Registra una nuova misurazione",
+        "description": "Se il valore supera una soglia impostata da un medico curante, viene generato un avviso per il medico.",
+        "operationId": "registra",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MisurazioneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MisurazioneDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/paziente/appuntamenti": {
+      "get": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "I miei appuntamenti (passati e futuri)",
+        "operationId": "appuntamenti",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppuntamentoDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "Prenota una visita in una fascia oraria libera",
+        "operationId": "prenota",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrenotazioneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppuntamentoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operazione non consentita dallo stato attuale dei dati",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/paziente/appuntamenti/{id}/annulla": {
+      "post": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "Annulla una visita (fino a 24 ore prima)",
+        "operationId": "annulla",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppuntamentoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operazione non consentita dallo stato attuale dei dati",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medico/fasce": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Le mie fasce orarie (libere e prenotate)",
+        "operationId": "fasce",
+        "parameters": [
+          {
+            "name": "dal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "al",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FasciaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Apre nuove disponibilità in una giornata, divise in fasce di durata fissa",
+        "operationId": "generaFasce",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneraFasceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FasciaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "409": {
+            "description": "Operazione non consentita dallo stato attuale dei dati",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medico/avvisi/{id}/letto": {
+      "post": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Segna un avviso come letto",
+        "operationId": "segnaLetto",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvvisoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medico/appuntamenti/{id}/referto": {
+      "post": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Chiude la visita emettendo il referto",
+        "description": "Il referto diventa subito consultabile dal paziente.",
+        "operationId": "emettiReferto",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefertoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefertoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operazione non consentita dallo stato attuale dei dati",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/registrazione": {
+      "post": {
+        "tags": [
+          "1. Autenticazione"
+        ],
+        "summary": "Registrazione di un nuovo paziente",
+        "operationId": "registra_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrazioneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operazione non consentita dallo stato attuale dei dati",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "1. Autenticazione"
+        ],
+        "summary": "Accesso con email e password",
+        "description": "Restituisce il token JWT da usare nelle richieste successive.",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Email o password non corretti",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/specializzazioni": {
+      "get": {
+        "tags": [
+          "2. Catalogo"
+        ],
+        "summary": "Elenco delle specialità del centro",
+        "operationId": "specializzazioni",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpecializzazioneDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          }
+        }
+      }
+    },
+    "/api/paziente/soglie": {
+      "get": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "Gli obiettivi di valore fissati dai miei medici",
+        "operationId": "soglie_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SogliaDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/paziente/referti": {
+      "get": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "I miei referti",
+        "operationId": "referti",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RefertoDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/paziente/referti/{id}": {
+      "get": {
+        "tags": [
+          "3. Area paziente"
+        ],
+        "summary": "Dettaglio di un mio referto",
+        "operationId": "referto",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefertoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/parametri": {
+      "get": {
+        "tags": [
+          "2. Catalogo"
+        ],
+        "summary": "Parametri di salute monitorabili, con unità di misura e valori plausibili",
+        "operationId": "parametri",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TipoParametroDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          }
+        }
+      }
+    },
+    "/api/medico/riepilogo": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Indicatori sintetici per la home del medico",
+        "operationId": "riepilogo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiepilogoMedicoDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/medico/pazienti": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "I miei pazienti, ordinati per numero di avvisi da leggere",
+        "operationId": "pazienti",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PazienteSintesiDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/medico/pazienti/{id}": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Scheda di un paziente in cura",
+        "operationId": "paziente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PazienteSintesiDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medico/pazienti/{id}/referti": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Storico dei referti di un paziente in cura",
+        "operationId": "referti_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RefertoDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medico/pazienti/{id}/misurazioni": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Misurazioni di un paziente in cura",
+        "operationId": "misurazioni_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PRESSIONE_SISTOLICA",
+                "PRESSIONE_DIASTOLICA",
+                "FREQUENZA_CARDIACA",
+                "GLICEMIA",
+                "PESO",
+                "SATURAZIONE",
+                "TEMPERATURA"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MisurazioneDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medico/avvisi": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Avvisi generati dalle misurazioni fuori soglia dei miei pazienti",
+        "operationId": "avvisi",
+        "parameters": [
+          {
+            "name": "soloNonLetti",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvvisoDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/medico/agenda": {
+      "get": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Visite in agenda nel periodo indicato (di default i prossimi 7 giorni)",
+        "operationId": "agenda",
+        "parameters": [
+          {
+            "name": "dal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "al",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppuntamentoDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          }
+        }
+      }
+    },
+    "/api/medici": {
+      "get": {
+        "tags": [
+          "2. Catalogo"
+        ],
+        "summary": "Elenco dei medici, filtrabile per specialità",
+        "operationId": "medici",
+        "parameters": [
+          {
+            "name": "specializzazioneId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MedicoDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          }
+        }
+      }
+    },
+    "/api/medici/{id}/fasce-libere": {
+      "get": {
+        "tags": [
+          "2. Catalogo"
+        ],
+        "summary": "Fasce orarie libere di un medico",
+        "description": "Di default restituisce le prossime due settimane.",
+        "operationId": "fasceLibere",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "dal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "al",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FasciaDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "1. Autenticazione"
+        ],
+        "summary": "Profilo dell'utente autenticato",
+        "operationId": "profilo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UtenteDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          }
+        }
+      }
+    },
+    "/api/medico/fasce/{id}": {
+      "delete": {
+        "tags": [
+          "4. Area medico"
+        ],
+        "summary": "Elimina una fascia non prenotata",
+        "operationId": "eliminaFascia",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Dati non validi: il dettaglio indica cosa correggere",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT mancante, scaduto o non valido"
+          },
+          "403": {
+            "description": "L'utente non ha il ruolo richiesto"
+          },
+          "404": {
+            "description": "Risorsa inesistente o non accessibile all'utente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operazione non consentita dallo stato attuale dei dati",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SogliaDto": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PRESSIONE_SISTOLICA",
+              "PRESSIONE_DIASTOLICA",
+              "FREQUENZA_CARDIACA",
+              "GLICEMIA",
+              "PESO",
+              "SATURAZIONE",
+              "TEMPERATURA"
+            ]
+          },
+          "etichetta": {
+            "type": "string"
+          },
+          "unita": {
+            "type": "string"
+          },
+          "minimo": {
+            "type": "number",
+            "format": "double"
+          },
+          "massimo": {
+            "type": "number",
+            "format": "double"
+          },
+          "medico": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "MisurazioneRequest": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PRESSIONE_SISTOLICA",
+              "PRESSIONE_DIASTOLICA",
+              "FREQUENZA_CARDIACA",
+              "GLICEMIA",
+              "PESO",
+              "SATURAZIONE",
+              "TEMPERATURA"
+            ]
+          },
+          "valore": {
+            "type": "number",
+            "format": "double"
+          },
+          "rilevataIl": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "tipo",
+          "valore"
+        ]
+      },
+      "MisurazioneDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PRESSIONE_SISTOLICA",
+              "PRESSIONE_DIASTOLICA",
+              "FREQUENZA_CARDIACA",
+              "GLICEMIA",
+              "PESO",
+              "SATURAZIONE",
+              "TEMPERATURA"
+            ]
+          },
+          "etichetta": {
+            "type": "string"
+          },
+          "valore": {
+            "type": "number",
+            "format": "double"
+          },
+          "unita": {
+            "type": "string"
+          },
+          "rilevataIl": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "fuoriSoglia": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PrenotazioneRequest": {
+        "type": "object",
+        "properties": {
+          "fasciaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "fasciaId"
+        ]
+      },
+      "AppuntamentoDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "inizio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fine": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stato": {
+            "type": "string",
+            "enum": [
+              "PRENOTATO",
+              "COMPLETATO",
+              "ANNULLATO"
+            ]
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "medicoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "medico": {
+            "type": "string"
+          },
+          "specializzazione": {
+            "type": "string"
+          },
+          "pazienteId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "paziente": {
+            "type": "string"
+          },
+          "refertoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "annullabile": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GeneraFasceRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "oraInizio": {
+            "type": "string"
+          },
+          "oraFine": {
+            "type": "string"
+          },
+          "durataMinuti": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 120,
+            "minimum": 10
+          }
+        },
+        "required": [
+          "data",
+          "oraFine",
+          "oraInizio"
+        ]
+      },
+      "FasciaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "inizio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fine": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "prenotata": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AvvisoDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pazienteId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "paziente": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PRESSIONE_SISTOLICA",
+              "PRESSIONE_DIASTOLICA",
+              "FREQUENZA_CARDIACA",
+              "GLICEMIA",
+              "PESO",
+              "SATURAZIONE",
+              "TEMPERATURA"
+            ]
+          },
+          "valore": {
+            "type": "number",
+            "format": "double"
+          },
+          "unita": {
+            "type": "string"
+          },
+          "messaggio": {
+            "type": "string"
+          },
+          "letto": {
+            "type": "boolean"
+          },
+          "creatoIl": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RefertoRequest": {
+        "type": "object",
+        "properties": {
+          "diagnosi": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          },
+          "terapia": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "diagnosi"
+        ]
+      },
+      "RefertoDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "appuntamentoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dataVisita": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "medico": {
+            "type": "string"
+          },
+          "specializzazione": {
+            "type": "string"
+          },
+          "paziente": {
+            "type": "string"
+          },
+          "codiceFiscalePaziente": {
+            "type": "string"
+          },
+          "motivoVisita": {
+            "type": "string"
+          },
+          "diagnosi": {
+            "type": "string"
+          },
+          "terapia": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "emessoIl": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RegistrazioneRequest": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "cognome": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "minLength": 0
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 8
+          },
+          "codiceFiscale": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "(?i)^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$"
+          },
+          "dataNascita": {
+            "type": "string",
+            "format": "date"
+          },
+          "telefono": {
+            "type": "string",
+            "pattern": "^$|^[+0-9 ]{6,20}$"
+          }
+        },
+        "required": [
+          "codiceFiscale",
+          "cognome",
+          "dataNascita",
+          "email",
+          "nome",
+          "password"
+        ]
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "utente": {
+            "$ref": "#/components/schemas/UtenteDto"
+          }
+        }
+      },
+      "UtenteDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "cognome": {
+            "type": "string"
+          },
+          "nomeCompleto": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "ruolo": {
+            "type": "string",
+            "enum": [
+              "PAZIENTE",
+              "MEDICO"
+            ]
+          },
+          "specializzazione": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "SpecializzazioneDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "descrizione": {
+            "type": "string"
+          }
+        }
+      },
+      "TipoParametroDto": {
+        "type": "object",
+        "properties": {
+          "codice": {
+            "type": "string",
+            "enum": [
+              "PRESSIONE_SISTOLICA",
+              "PRESSIONE_DIASTOLICA",
+              "FREQUENZA_CARDIACA",
+              "GLICEMIA",
+              "PESO",
+              "SATURAZIONE",
+              "TEMPERATURA"
+            ]
+          },
+          "etichetta": {
+            "type": "string"
+          },
+          "unita": {
+            "type": "string"
+          },
+          "minimoPlausibile": {
+            "type": "number",
+            "format": "double"
+          },
+          "massimoPlausibile": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "RiepilogoMedicoDto": {
+        "type": "object",
+        "properties": {
+          "visiteOggi": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "visiteDaRefertare": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "avvisiNonLetti": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pazientiSeguiti": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fasceLibereProssimi7Giorni": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PazienteSintesiDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "cognome": {
+            "type": "string"
+          },
+          "codiceFiscale": {
+            "type": "string"
+          },
+          "dataNascita": {
+            "type": "string",
+            "format": "date"
+          },
+          "eta": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "telefono": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "ultimaVisita": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "prossimaVisita": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "avvisiNonLetti": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "MedicoDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nomeCompleto": {
+            "type": "string"
+          },
+          "specializzazioneId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "specializzazione": {
+            "type": "string"
+          },
+          "presentazione": {
+            "type": "string"
+          }
+        }
+      },
+      "Problema": {
+        "type": "object",
+        "description": "Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "about:blank"
+          },
+          "title": {
+            "type": "string",
+            "example": "Operazione non consentita"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "example": 409
+          },
+          "detail": {
+            "type": "string",
+            "example": "La fascia oraria selezionata è già stata prenotata"
+          },
+          "instance": {
+            "type": "string",
+            "example": "/api/paziente/appuntamenti"
+          },
+          "errori": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Solo per i dati non validi: il messaggio di errore di ogni campo"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

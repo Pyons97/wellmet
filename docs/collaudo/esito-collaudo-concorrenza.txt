@@ -1,0 +1,3 @@
+Codici HTTP: [201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+Messaggi di rifiuto: ['La fascia oraria selezionata è già stata prenotata', "La fascia oraria è appena stata prenotata da un altro paziente: scegline un'altra"]
+OK: una sola prenotazione riuscita

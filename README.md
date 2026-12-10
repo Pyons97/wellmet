@@ -88,7 +88,8 @@ quindi l'agenda e il diario risultano sempre aggiornati.
 Con il backend avviato:
 
 - **Swagger UI**: http://localhost:8080/swagger-ui.html
-- Specifica OpenAPI (JSON): http://localhost:8080/v3/api-docs
+- Specifica OpenAPI: http://localhost:8080/v3/api-docs (JSON) e http://localhost:8080/v3/api-docs.yaml (YAML)
+- Copia esportata della specifica ed elenco completo degli endpoint: [`docs/api`](docs/api)
 
 Per provare gli endpoint protetti: eseguire `POST /api/auth/login`, copiare il `token` restituito e incollarlo
 nel pulsante **Authorize**.
@@ -109,7 +110,15 @@ mvn test
 
 - `RegoleDominioTest` – test unitari delle regole di business (prenotazione, annullamento entro 24 ore, emissione del referto, soglie).
 - `ApiIntegrazioneTest` – test di integrazione delle API: autenticazione e ruoli, prenotazione e conflitti, avvisi fuori soglia,
-  riservatezza dei dati tra medici, emissione dei referti, aggiornamento delle soglie.
+  riservatezza dei dati tra medici, emissione dei referti, aggiornamento delle soglie, documentazione OpenAPI.
+
+Oltre ai 19 test automatici, la cartella [`docs/collaudo`](docs/collaudo) contiene due script Python di collaudo
+end-to-end (66 verifiche sui flussi completi e un test di 12 prenotazioni simultanee) con i relativi esiti.
+
+## Documentazione di progetto
+
+La cartella [`docs`](docs) raccoglie i materiali di progetto: diagrammi UML (casi d'uso, classi, sequenza),
+schema ER e architettura, schema SQL del database, specifica OpenAPI, esiti del collaudo e schermate dell'applicazione.
 
 ## Scelte progettuali principali
 
