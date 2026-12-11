@@ -31,7 +31,7 @@ Catturate con i dati dimostrativi, a 1440×900 px (desktop) e 390×844 px (mobil
 | `02-registrazione` | Modulo di registrazione di un nuovo paziente |
 | `03-registrazione-errore-validazione` | Errore di validazione restituito dal backend (codice fiscale non valido) |
 | `04-paziente-home` | Home del paziente: prossima visita, ultimi referti, ultimi valori |
-| `05-paziente-prenota` | Prenotazione guidata: specialità, medico, giorno e orario |
+| `05-paziente-prenota` | Prenotazione guidata: ricerca della specialità, medico, giorno e orario |
 | `06-paziente-prenotazione-confermata` | Conferma della prenotazione |
 | `07-paziente-appuntamenti` | Elenco degli appuntamenti in programma |
 | `08-paziente-annullamento` | Finestra di conferma dell'annullamento |

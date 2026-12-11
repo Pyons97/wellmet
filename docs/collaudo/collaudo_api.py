@@ -1,4 +1,4 @@
-"""Collaudo end-to-end delle API WellNet contro il backend avviato su localhost:8080."""
+"""Collaudo end-to-end delle API WellMet contro il backend avviato su localhost:8080."""
 import json
 import sys
 import urllib.request
@@ -75,11 +75,14 @@ tok_moretti = login("luca.moretti@aurora.example", "Medico2026!")
 
 # ------------------------------------------------------------ catalogo
 s, spec = chiama("GET", "/specializzazioni", token=tok_giada)
-verifica("Elenco specialità", s == 200 and len(spec) == 5, spec)
+verifica("Elenco delle 30 specialità in ordine alfabetico",
+         s == 200 and len(spec) == 30 and [x["nome"] for x in spec] == sorted(x["nome"] for x in spec), spec)
 derma = next(x for x in spec if x["nome"] == "Dermatologia")
 s, medici = chiama("GET", f"/medici?specializzazioneId={derma['id']}", token=tok_giada)
-verifica("Filtro medici per specialità", s == 200 and [m["nomeCompleto"] for m in medici] == ["Dott.ssa Giulia Santoro"], medici)
-santoro = medici[0]["id"]
+verifica("Filtro medici per specialità: solo dermatologi, ordinati per cognome",
+         s == 200 and [m["nomeCompleto"] for m in medici] == ["Dott. Riccardo Greco", "Dott.ssa Giulia Santoro"]
+         and all(m["specializzazione"] == "Dermatologia" for m in medici), medici)
+santoro = next(m["id"] for m in medici if "Santoro" in m["nomeCompleto"])
 s, tutti = chiama("GET", "/medici", token=tok_giada)
 ferri_id = next(m["id"] for m in tutti if "Ferri" in m["nomeCompleto"])
 moretti_id = next(m["id"] for m in tutti if "Moretti" in m["nomeCompleto"])
@@ -132,12 +135,19 @@ verifica("Fascia annullata di nuovo prenotabile", s == 201, (s, b))
 
 vicine = [f for f in fasce_dopo if datetime.fromisoformat(f["inizio"]) < adesso + timedelta(hours=24)]
 if vicine:
-    s, app2 = chiama("POST", "/paziente/appuntamenti", {"fasciaId": vicine[0]["id"]}, tok_bianchi)
-    verifica("Prenotazione entro 24 ore -> non annullabile", s == 201 and not app2["annullabile"], (s, app2))
-    s, b = chiama("POST", f"/paziente/appuntamenti/{app2['id']}/annulla", token=tok_bianchi)
-    verifica("Annullamento a meno di 24 ore -> 409", s == 409 and "24 ore" in b["detail"], (s, b))
+    fascia_vicina = vicine[0]
 else:
-    print("SKIP annullamento tardivo: nessuna fascia nelle prossime 24 ore")
+    # Di sera o nel fine settimana non ci sono fasce nelle prossime 24 ore: la Dott.ssa Ferri ne apre una
+    # all'ora piena tra una e due ore da adesso, così la verifica si esegue a qualunque ora
+    inizio = (adesso + timedelta(hours=2)).replace(minute=0, second=0, microsecond=0)
+    fine = inizio + timedelta(minutes=30)
+    s, aperte = chiama("POST", "/medico/fasce", {"data": inizio.date().isoformat(), "oraInizio": inizio.strftime("%H:%M"),
+                                                 "oraFine": fine.strftime("%H:%M"), "durataMinuti": 30}, tok_ferri)
+    fascia_vicina = aperte[0]
+s, app2 = chiama("POST", "/paziente/appuntamenti", {"fasciaId": fascia_vicina["id"]}, tok_bianchi)
+verifica("Prenotazione entro 24 ore -> non annullabile", s == 201 and not app2["annullabile"], (s, app2))
+s, b = chiama("POST", f"/paziente/appuntamenti/{app2['id']}/annulla", token=tok_bianchi)
+verifica("Annullamento a meno di 24 ore -> 409", s == 409 and "24 ore" in b["detail"], (s, b))
 
 # ------------------------------------------------------------ misurazioni
 s, b = chiama("POST", "/paziente/misurazioni", {"tipo": "PESO", "valore": 61.5, "note": "a digiuno"}, tok_giada)

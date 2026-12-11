@@ -7,8 +7,12 @@ import { Caricamento, Errore, Intestazione, Vuoto } from '../../componenti/Ui.js
 
 const PASSI = ['Specialità', 'Medico', 'Data e ora', 'Conferma']
 
+// Ricerca che ignora maiuscole e accenti: "pelle" trova Dermatologia e Chirurgia plastica
+const normalizza = (testo = '') => testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
 /** Prenotazione guidata in tre passi: specialità → medico → giorno e orario. */
 export default function Prenota() {
+  const [cerca, setCerca] = useState('')
   const [specialita, setSpecialita] = useState(null)
   const [medico, setMedico] = useState(null)
   const [giorno, setGiorno] = useState(null)
@@ -30,6 +34,11 @@ export default function Prenota() {
   const elencoSpecialita = useDati('/specializzazioni')
   const elencoMedici = useDati(specialita ? `/medici?specializzazioneId=${specialita.id}` : null)
   const fasce = useDati(medico ? `/medici/${medico.id}/fasce-libere` : null)
+
+  const specialitaTrovate = useMemo(() => {
+    const chiave = normalizza(cerca.trim())
+    return (elencoSpecialita.dati ?? []).filter((s) => normalizza(`${s.nome} ${s.descrizione ?? ''}`).includes(chiave))
+  }, [elencoSpecialita.dati, cerca])
 
   // Fasce libere raggruppate per giorno
   const perGiorno = useMemo(() => {
@@ -62,7 +71,7 @@ export default function Prenota() {
   }
 
   const ricomincia = () => {
-    setPrenotato(null); setSpecialita(null); setMedico(null); setFascia(null); setGiorno(null); setMotivo('')
+    setPrenotato(null); setCerca(''); setSpecialita(null); setMedico(null); setFascia(null); setGiorno(null); setMotivo('')
   }
 
   return (
@@ -94,9 +103,16 @@ export default function Prenota() {
         <>
           <div className="card">
             <div className="card-titolo"><h2>1. Scegli la specialità</h2></div>
-            {elencoSpecialita.caricamento ? <Caricamento /> : (
+            <div className="campo" style={{ maxWidth: 380 }}>
+              <label htmlFor="cerca-specialita">Cerca una specialità</label>
+              <input id="cerca-specialita" type="search" placeholder="es. cuore, pelle, bambini" value={cerca}
+                onChange={(e) => setCerca(e.target.value)} />
+            </div>
+            {elencoSpecialita.caricamento ? <Caricamento /> : specialitaTrovate.length === 0 ? (
+              <Vuoto icona="🔍">Nessuna specialità corrisponde alla ricerca.</Vuoto>
+            ) : (
               <div className="griglia griglia-auto">
-                {elencoSpecialita.dati?.map((s) => (
+                {specialitaTrovate.map((s) => (
                   <button key={s.id} className={`scelta${specialita?.id === s.id ? ' selezionata' : ''}`}
                     onClick={() => scegliSpecialita(s)}>
                     <h3>{s.nome}</h3>

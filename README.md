@@ -13,7 +13,7 @@ traccia PW 16 *Sviluppo di una applicazione full-stack API-based per un'organizz
 | Area paziente | Area medico |
 |---|---|
 | Registrazione e accesso | Home con indicatori (visite di oggi, da refertare, avvisi) |
-| Prenotazione guidata: specialità → medico → giorno e orario | Agenda settimanale |
+| Prenotazione guidata con ricerca: specialità → medico → giorno e orario | Agenda settimanale |
 | Annullamento online fino a 24 ore prima | Apertura delle disponibilità in fasce di durata fissa |
 | Referti consultabili e stampabili in PDF | Chiusura della visita con emissione del referto |
 | Diario della salute (pressione, glicemia, peso…) con grafici | Elenco dei pazienti in cura e scheda con andamento dei parametri |
@@ -40,8 +40,8 @@ traccia PW 16 *Sviluppo di una applicazione full-stack API-based per un'organizz
   - `security` – configurazione della sicurezza e emissione dei token.
 - **Frontend** (`frontend/`): React 19 con React Router e Chart.js, costruito con Vite. In sviluppo le chiamate a `/api`
   sono inoltrate al backend.
-- **Database**: H2 in memoria, creato all'avvio e popolato con dati dimostrativi (medici, pazienti, visite, referti,
-  30 giorni di misurazioni). Per la produzione basta cambiare la sezione `spring.datasource` (es. PostgreSQL).
+- **Database**: H2 in memoria, creato all'avvio e popolato con dati dimostrativi (30 specialità con 62 medici, pazienti,
+  visite, referti, 30 giorni di misurazioni). Per la produzione basta cambiare la sezione `spring.datasource` (es. PostgreSQL).
 
 ## Requisiti
 
@@ -79,6 +79,10 @@ Poi aprire **http://localhost:5173**.
 | Dermatologa | `giulia.santoro@aurora.example` | `Medico2026!` |
 | Medicina generale | `luca.moretti@aurora.example` | `Medico2026!` |
 | Ortopedico | `andrea.gallo@aurora.example` | `Medico2026!` |
+
+Gli altri medici del centro (62 in tutto, almeno due per ciascuna delle 30 specialità, dalla pediatria alla psichiatria)
+usano la stessa password `Medico2026!` e un'email nel formato `nome.cognome@aurora.example`,
+ad esempio `valentina.amato@aurora.example` (psichiatra).
 
 Sono dati di fantasia, validi solo nell'ambiente di sviluppo. Le date sono calcolate rispetto al giorno di avvio,
 quindi l'agenda e il diario risultano sempre aggiornati.

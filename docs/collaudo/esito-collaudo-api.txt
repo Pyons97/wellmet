@@ -7,8 +7,8 @@ OK   Login con email in maiuscolo funziona
 OK   Login utente inesistente -> 401 con messaggio generico
 OK   Token manomesso -> 401
 OK   Profilo /auth/me
-OK   Elenco specialità
-OK   Filtro medici per specialità
+OK   Elenco delle 30 specialità in ordine alfabetico
+OK   Filtro medici per specialità: solo dermatologi, ordinati per cognome
 OK   Fasce di un medico inesistente -> 404
 OK   Intervallo di date invertito -> 400
 OK   Data in formato errato -> 400
