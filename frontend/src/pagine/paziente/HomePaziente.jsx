@@ -7,11 +7,6 @@ import { gruppiPresenti, ultimoValore } from '../../parametri.js'
 import { Caricamento, DataBox, Errore, Intestazione, Vuoto } from '../../componenti/Ui.jsx'
 import DettaglioReferto from '../../componenti/DettaglioReferto.jsx'
 
-const saluto = () => {
-  const h = new Date().getHours()
-  return h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'
-}
-
 export default function HomePaziente() {
   const { utente } = useSessione()
   const appuntamenti = useDati('/paziente/appuntamenti')
@@ -26,7 +21,7 @@ export default function HomePaziente() {
 
   return (
     <>
-      <Intestazione titolo={`${saluto()}, ${utente.nome}`} sottotitolo="Ecco un riepilogo della tua salute e delle tue visite">
+      <Intestazione titolo={`${f.saluto()}, ${utente.nome}`} sottotitolo="Ecco un riepilogo della tua salute e delle tue visite">
         <Link className="btn" to="/paziente/prenota">Prenota una visita</Link>
       </Intestazione>
       <Errore messaggio={appuntamenti.errore || referti.errore || misurazioni.errore} />

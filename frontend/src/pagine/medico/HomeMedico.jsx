@@ -20,7 +20,7 @@ export default function HomeMedico() {
 
   return (
     <>
-      <Intestazione titolo={`${new Date().getHours() < 18 ? 'Buongiorno' : 'Buonasera'}, ${utente.nomeCompleto}`}
+      <Intestazione titolo={`${f.saluto()}, ${utente.nomeCompleto}`}
         sottotitolo={`${utente.specializzazione} · ${f.dataLunga(new Date())}`}>
         <Link className="btn secondario" to="/medico/disponibilita">Apri disponibilità</Link>
         <Link className="btn" to="/medico/agenda">Vai all'agenda</Link>

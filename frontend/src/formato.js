@@ -38,5 +38,11 @@ export const aggiungiGiorni = (d, n) => {
 
 export const stessoGiorno = (a, b) => isoGiorno(new Date(a)) === isoGiorno(new Date(b))
 
+// Saluto in base all'ora, uguale nelle home del paziente e del medico
+export const saluto = (d = new Date()) => {
+  const h = d.getHours()
+  return h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'
+}
+
 export const iniziali = (nome = '') =>
   nome.replace(/^Dott(\.ssa|\.)\s*/, '').split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
