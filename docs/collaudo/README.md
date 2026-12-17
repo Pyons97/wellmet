@@ -1,6 +1,6 @@
 # Collaudo di WellMet
 
-Il collaudo è stato svolto su tre livelli. Tutti gli esiti riportati qui sono stati ottenuti l'11/12/2026
+Il collaudo è stato svolto su tre livelli. Tutti gli esiti riportati qui sono stati ottenuti il 17/12/2026
 sulla versione pubblicata nel repository.
 
 | Livello | Strumento | Cosa verifica | Esito |

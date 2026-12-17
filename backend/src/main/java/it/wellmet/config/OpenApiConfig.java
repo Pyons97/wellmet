@@ -28,11 +28,11 @@ import org.springframework.context.annotation.Configuration;
                 title = "WellMet API",
                 version = "1.0.0",
                 description = """
-                        API REST della piattaforma WellMet del Centro Medico Aurora.
+                        API REST della piattaforma WellMet di un centro medico polispecialistico.
                         Per provare gli endpoint protetti: eseguire POST /api/auth/login con un account dimostrativo,
                         copiare il token restituito e incollarlo nel pulsante "Authorize".
                         Gli errori sono restituiti nel formato Problem Details (RFC 9457).""",
-                contact = @Contact(name = "Centro Medico Aurora")),
+                contact = @Contact(name = "Centro Medico Polispecialistico")),
         security = @SecurityRequirement(name = "bearerAuth"))
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
 public class OpenApiConfig {

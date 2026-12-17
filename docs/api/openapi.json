@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "WellMet API",
-    "description": "API REST della piattaforma WellMet del Centro Medico Aurora.\nPer provare gli endpoint protetti: eseguire POST /api/auth/login con un account dimostrativo,\ncopiare il token restituito e incollarlo nel pulsante \"Authorize\".\nGli errori sono restituiti nel formato Problem Details (RFC 9457).",
+    "description": "API REST della piattaforma WellMet di un centro medico polispecialistico.\nPer provare gli endpoint protetti: eseguire POST /api/auth/login con un account dimostrativo,\ncopiare il token restituito e incollarlo nel pulsante \"Authorize\".\nGli errori sono restituiti nel formato Problem Details (RFC 9457).",
     "contact": {
-      "name": "Centro Medico Aurora"
+      "name": "Centro Medico Polispecialistico"
     },
     "version": "1.0.0"
   },

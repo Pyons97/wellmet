@@ -39,7 +39,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Popola il database all'avvio con dati di fantasia del Centro Medico Aurora, così l'applicazione
+ * Popola il database all'avvio con dati di fantasia di un centro medico polispecialistico, così l'applicazione
  * è subito dimostrabile: medici con agenda, pazienti con storico di visite, referti e misurazioni.
  * Le date sono calcolate rispetto al giorno di avvio, quindi i dati restano sempre "attuali".
  * Si disattiva con la proprietà wellmet.demo.carica-dati=false.
@@ -107,15 +107,15 @@ public class DatiDimostrativi implements CommandLineRunner {
 
         // --- Medici
         String pwdMedici = passwordEncoder.encode(PASSWORD_MEDICI);
-        Medico ferri = medici.save(new Medico("elena.ferri@aurora.example", pwdMedici, "Dott.ssa", "Elena", "Ferri",
+        Medico ferri = medici.save(new Medico("elena.ferri@centromedico.example", pwdMedici, "Dott.ssa", "Elena", "Ferri",
                 cardiologia, "Cardiologa con esperienza ventennale nella gestione dell'ipertensione e dello scompenso cardiaco."));
-        Medico bellini = medici.save(new Medico("marco.bellini@aurora.example", pwdMedici, "Dott.", "Marco", "Bellini",
+        Medico bellini = medici.save(new Medico("marco.bellini@centromedico.example", pwdMedici, "Dott.", "Marco", "Bellini",
                 diabetologia, "Diabetologo, si occupa di diabete di tipo 2 e di educazione terapeutica del paziente."));
-        Medico santoro = medici.save(new Medico("giulia.santoro@aurora.example", pwdMedici, "Dott.ssa", "Giulia", "Santoro",
+        Medico santoro = medici.save(new Medico("giulia.santoro@centromedico.example", pwdMedici, "Dott.ssa", "Giulia", "Santoro",
                 dermatologia, "Dermatologa, esperta in dermatoscopia digitale e prevenzione del melanoma."));
-        Medico moretti = medici.save(new Medico("luca.moretti@aurora.example", pwdMedici, "Dott.", "Luca", "Moretti",
+        Medico moretti = medici.save(new Medico("luca.moretti@centromedico.example", pwdMedici, "Dott.", "Luca", "Moretti",
                 medicinaGenerale, "Medico internista, segue check-up e percorsi di prevenzione."));
-        Medico gallo = medici.save(new Medico("andrea.gallo@aurora.example", pwdMedici, "Dott.", "Andrea", "Gallo",
+        Medico gallo = medici.save(new Medico("andrea.gallo@centromedico.example", pwdMedici, "Dott.", "Andrea", "Gallo",
                 ortopedia, "Ortopedico, specializzato in traumatologia sportiva e patologie della colonna."));
 
         // --- Gli altri medici del centro: ogni specialità ha almeno due medici, con orari complementari
@@ -296,10 +296,10 @@ public class DatiDimostrativi implements CommandLineRunner {
         }
     }
 
-    /** nome.cognome@aurora.example, senza accenti, spazi e apostrofi (es. paola.deluca@aurora.example). */
+    /** nome.cognome@centromedico.example, senza accenti, spazi e apostrofi (es. paola.deluca@centromedico.example). */
     private static String email(String nome, String cognome) {
         String senzaAccenti = Normalizer.normalize(nome + "." + cognome, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
-        return senzaAccenti.toLowerCase(Locale.ROOT).replaceAll("[^a-z.]", "") + "@aurora.example";
+        return senzaAccenti.toLowerCase(Locale.ROOT).replaceAll("[^a-z.]", "") + "@centromedico.example";
     }
 
     private void generaDisponibilita(Medico medico, LocalDate dal, LocalTime oraInizio, LocalTime oraFine, int minuti) {

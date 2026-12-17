@@ -15,7 +15,7 @@
     <artifactId>wellmet-backend</artifactId>
     <version>1.0.0</version>
     <name>WellMet Backend</name>
-    <description>API REST della piattaforma WellMet per il Centro Medico Aurora</description>
+    <description>API REST della piattaforma WellMet per un centro medico polispecialistico</description>
 
     <properties>
         <java.version>17</java.version>

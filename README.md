@@ -1,6 +1,6 @@
-# WellMet – Centro Medico Aurora
+# WellMet – Centro Medico Polispecialistico
 
-Applicazione web full-stack basata su API REST per un poliambulatorio privato (il *Centro Medico Aurora*, di fantasia).
+Applicazione web full-stack basata su API REST per un centro medico polispecialistico privato, di fantasia.
 WellMet accompagna il paziente lungo tutto il percorso di cura:
 
 **prenotazione → visita → referto online → monitoraggio della salute da casa**
@@ -74,15 +74,15 @@ Poi aprire **http://localhost:5173**.
 | Paziente (iperteso in monitoraggio) | `mario.rossi@example.com` | `Paziente2026!` |
 | Paziente | `anna.bianchi@example.com` | `Paziente2026!` |
 | Paziente | `paolo.verdi@example.com` | `Paziente2026!` |
-| Cardiologa | `elena.ferri@aurora.example` | `Medico2026!` |
-| Diabetologo | `marco.bellini@aurora.example` | `Medico2026!` |
-| Dermatologa | `giulia.santoro@aurora.example` | `Medico2026!` |
-| Medicina generale | `luca.moretti@aurora.example` | `Medico2026!` |
-| Ortopedico | `andrea.gallo@aurora.example` | `Medico2026!` |
+| Cardiologa | `elena.ferri@centromedico.example` | `Medico2026!` |
+| Diabetologo | `marco.bellini@centromedico.example` | `Medico2026!` |
+| Dermatologa | `giulia.santoro@centromedico.example` | `Medico2026!` |
+| Medicina generale | `luca.moretti@centromedico.example` | `Medico2026!` |
+| Ortopedico | `andrea.gallo@centromedico.example` | `Medico2026!` |
 
 Gli altri medici del centro (62 in tutto, almeno due per ciascuna delle 30 specialità, dalla pediatria alla psichiatria)
-usano la stessa password `Medico2026!` e un'email nel formato `nome.cognome@aurora.example`,
-ad esempio `valentina.amato@aurora.example` (psichiatra).
+usano la stessa password `Medico2026!` e un'email nel formato `nome.cognome@centromedico.example`,
+ad esempio `valentina.amato@centromedico.example` (psichiatra).
 
 Sono dati di fantasia, validi solo nell'ambiente di sviluppo. Le date sono calcolate rispetto al giorno di avvio,
 quindi l'agenda e il diario risultano sempre aggiornati.

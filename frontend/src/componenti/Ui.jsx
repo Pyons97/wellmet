@@ -12,7 +12,7 @@ export function Logo({ scuro = false }) {
       </svg>
       <div>
         <div className="nome-logo">Well<span>Met</span></div>
-        <div className="sotto">Centro Medico Aurora</div>
+        <div className="sotto">Centro Medico Polispecialistico</div>
       </div>
     </div>
   )

@@ -33,8 +33,8 @@ class ApiIntegrazioneTest {
 
     private static final String ROSSI = "mario.rossi@example.com";
     private static final String BIANCHI = "anna.bianchi@example.com";
-    private static final String FERRI = "elena.ferri@aurora.example";
-    private static final String GALLO = "andrea.gallo@aurora.example";
+    private static final String FERRI = "elena.ferri@centromedico.example";
+    private static final String GALLO = "andrea.gallo@centromedico.example";
 
     @Autowired
     private MockMvc mvc;
@@ -43,7 +43,7 @@ class ApiIntegrazioneTest {
     private ObjectMapper json;
 
     private String token(String email) throws Exception {
-        String password = email.endsWith("@aurora.example")
+        String password = email.endsWith("@centromedico.example")
                 ? DatiDimostrativi.PASSWORD_MEDICI : DatiDimostrativi.PASSWORD_PAZIENTI;
         String risposta = mvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)

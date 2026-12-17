@@ -69,9 +69,9 @@ verifica("Profilo /auth/me", s == 200 and b["ruolo"] == "PAZIENTE" and b["nomeCo
 
 tok_rossi = login("mario.rossi@example.com", "Paziente2026!")
 tok_bianchi = login("anna.bianchi@example.com", "Paziente2026!")
-tok_ferri = login("elena.ferri@aurora.example", "Medico2026!")
-tok_gallo = login("andrea.gallo@aurora.example", "Medico2026!")
-tok_moretti = login("luca.moretti@aurora.example", "Medico2026!")
+tok_ferri = login("elena.ferri@centromedico.example", "Medico2026!")
+tok_gallo = login("andrea.gallo@centromedico.example", "Medico2026!")
+tok_moretti = login("luca.moretti@centromedico.example", "Medico2026!")
 
 # ------------------------------------------------------------ catalogo
 s, spec = chiama("GET", "/specializzazioni", token=tok_giada)

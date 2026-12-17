@@ -92,7 +92,7 @@ export default function Prenota() {
           <h2>{prenotato.specializzazione} con {prenotato.medico}</h2>
           <p className="mt">{f.dataLunga(prenotato.inizio)} alle <strong>{f.ora(prenotato.inizio)}</strong></p>
           <p className="tenue piccolo mt">
-            Centro Medico Aurora. Ti consigliamo di arrivare 10 minuti prima. Puoi annullare online fino a 24 ore prima della visita.
+            Centro Medico Polispecialistico. Ti consigliamo di arrivare 10 minuti prima. Puoi annullare online fino a 24 ore prima della visita.
           </p>
           <div className="riga mt">
             <Link className="btn" to="/paziente/appuntamenti">Vai ai miei appuntamenti</Link>

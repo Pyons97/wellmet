@@ -2,12 +2,12 @@ openapi: 3.1.0
 info:
   title: WellMet API
   description: |-
-    API REST della piattaforma WellMet del Centro Medico Aurora.
+    API REST della piattaforma WellMet di un centro medico polispecialistico.
     Per provare gli endpoint protetti: eseguire POST /api/auth/login con un account dimostrativo,
     copiare il token restituito e incollarlo nel pulsante "Authorize".
     Gli errori sono restituiti nel formato Problem Details (RFC 9457).
   contact:
-    name: Centro Medico Aurora
+    name: Centro Medico Polispecialistico
   version: 1.0.0
 servers:
 - url: http://localhost:8080

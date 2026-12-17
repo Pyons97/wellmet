@@ -5,8 +5,8 @@ import { Errore, Logo } from '../componenti/Ui.jsx'
 // Account dimostrativi creati dal backend all'avvio (solo ambiente di sviluppo).
 const ACCOUNT_DEMO = [
   { email: 'mario.rossi@example.com', password: 'Paziente2026!', nome: 'Mario Rossi', ruolo: 'Paziente iperteso in monitoraggio' },
-  { email: 'elena.ferri@aurora.example', password: 'Medico2026!', nome: 'Dott.ssa Elena Ferri', ruolo: 'Cardiologa' },
-  { email: 'marco.bellini@aurora.example', password: 'Medico2026!', nome: 'Dott. Marco Bellini', ruolo: 'Diabetologo' },
+  { email: 'elena.ferri@centromedico.example', password: 'Medico2026!', nome: 'Dott.ssa Elena Ferri', ruolo: 'Cardiologa' },
+  { email: 'marco.bellini@centromedico.example', password: 'Medico2026!', nome: 'Dott. Marco Bellini', ruolo: 'Diabetologo' },
 ]
 
 const REGISTRAZIONE_VUOTA = {
@@ -53,14 +53,14 @@ export default function Accesso() {
         <Logo />
         <h1>La tua salute, sempre connessa al tuo medico.</h1>
         <p>
-          WellMet è la piattaforma del Centro Medico Aurora che accompagna i pazienti prima, durante e dopo la visita.
+          WellMet è la piattaforma del Centro Medico Polispecialistico che accompagna i pazienti prima, durante e dopo la visita.
         </p>
         <ul className="punti">
           <li>Prenoti le visite in pochi clic, scegliendo specialista e orario</li>
           <li>Ricevi i referti online appena il medico li firma</li>
           <li>Registri pressione, glicemia e altri valori: il medico viene avvisato se qualcosa non va</li>
         </ul>
-        <p className="piccolo">© Centro Medico Aurora · Progetto dimostrativo</p>
+        <p className="piccolo">© Centro Medico Polispecialistico · Progetto dimostrativo</p>
       </section>
 
       <section className="modulo">

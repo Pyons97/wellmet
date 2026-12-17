@@ -1,6 +1,6 @@
 # Documentazione di WellMet
 
-Materiali di progetto e di collaudo della piattaforma WellMet del Centro Medico Aurora.
+Materiali di progetto e di collaudo della piattaforma WellMet per un centro medico polispecialistico.
 
 | Cartella | Contenuto |
 |---|---|
