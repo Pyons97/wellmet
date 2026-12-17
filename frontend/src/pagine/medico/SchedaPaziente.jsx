@@ -76,10 +76,10 @@ function Andamento({ pazienteId }) {
           const ultimo = ultimoValore(g, elenco)
           return (
             <button key={g.chiave} className={`parametro scelta${ultimo.fuoriSoglia ? ' fuori' : ''}${g.chiave === gruppo.chiave ? ' selezionata' : ''}`}
-              onClick={() => setSelezionato(g.chiave)}>
-              <div className="nome-par">{g.etichetta}</div>
-              <div className="valore-par">{ultimo.testo}<small>{g.unita}</small></div>
-              <div className="piccolo tenue">{f.dataOra(ultimo.rilevataIl)}</div>
+              aria-pressed={g.chiave === gruppo.chiave} onClick={() => setSelezionato(g.chiave)}>
+              <span className="nome-par">{g.etichetta}</span>
+              <span className="valore-par">{ultimo.testo}<small>{g.unita}</small></span>
+              <span className="piccolo tenue blocco">{f.dataOra(ultimo.rilevataIl)}</span>
             </button>
           )
         })}

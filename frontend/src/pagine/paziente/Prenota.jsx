@@ -7,6 +7,9 @@ import { Caricamento, Errore, Intestazione, Vuoto } from '../../componenti/Ui.js
 
 const PASSI = ['Specialità', 'Medico', 'Data e ora', 'Conferma']
 
+// Stessa regola del backend: online si annulla solo fino a 24 ore prima della visita
+const entro24Ore = (inizio) => new Date(inizio).getTime() - Date.now() < 24 * 60 * 60 * 1000
+
 // Ricerca che ignora maiuscole e accenti: "pelle" trova Dermatologia e Chirurgia plastica
 const normalizza = (testo = '') => testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
@@ -92,7 +95,10 @@ export default function Prenota() {
           <h2>{prenotato.specializzazione} con {prenotato.medico}</h2>
           <p className="mt">{f.dataLunga(prenotato.inizio)} alle <strong>{f.ora(prenotato.inizio)}</strong></p>
           <p className="tenue piccolo mt">
-            Centro Medico Polispecialistico. Ti consigliamo di arrivare 10 minuti prima. Puoi annullare online fino a 24 ore prima della visita.
+            Centro Medico Polispecialistico. Ti consigliamo di arrivare 10 minuti prima.{' '}
+            {prenotato.annullabile
+              ? 'Puoi annullare online fino a 24 ore prima della visita.'
+              : 'Mancano meno di 24 ore alla visita: per disdire contatta la segreteria del centro.'}
           </p>
           <div className="riga mt">
             <Link className="btn" to="/paziente/appuntamenti">Vai ai miei appuntamenti</Link>
@@ -114,9 +120,9 @@ export default function Prenota() {
               <div className="griglia griglia-auto">
                 {specialitaTrovate.map((s) => (
                   <button key={s.id} className={`scelta${specialita?.id === s.id ? ' selezionata' : ''}`}
-                    onClick={() => scegliSpecialita(s)}>
-                    <h3>{s.nome}</h3>
-                    <p>{s.descrizione}</p>
+                    aria-pressed={specialita?.id === s.id} onClick={() => scegliSpecialita(s)}>
+                    <span className="scelta-titolo">{s.nome}</span>
+                    <span className="scelta-testo">{s.descrizione}</span>
                   </button>
                 ))}
               </div>
@@ -130,9 +136,9 @@ export default function Prenota() {
                 <div className="griglia griglia-auto">
                   {elencoMedici.dati?.map((m) => (
                     <button key={m.id} className={`scelta${medico?.id === m.id ? ' selezionata' : ''}`}
-                      onClick={() => scegliMedico(m)}>
-                      <h3>{m.nomeCompleto}</h3>
-                      <p>{m.presentazione}</p>
+                      aria-pressed={medico?.id === m.id} onClick={() => scegliMedico(m)}>
+                      <span className="scelta-titolo">{m.nomeCompleto}</span>
+                      <span className="scelta-testo">{m.presentazione}</span>
                     </button>
                   ))}
                 </div>
@@ -155,10 +161,10 @@ export default function Prenota() {
                         <button key={chiave} role="tab" aria-selected={chiave === giornoAttivo}
                           className={`giorno-btn${chiave === giornoAttivo ? ' attivo' : ''}`}
                           onClick={() => { setGiorno(chiave); setFascia(null) }}>
-                          <div className="gs">{d.toLocaleDateString('it-IT', { weekday: 'short' })}</div>
-                          <div className="gn">{d.getDate()}</div>
-                          <div className="gs">{d.toLocaleDateString('it-IT', { month: 'short' })}</div>
-                          <div className="gc">{elenco.length} liberi</div>
+                          <span className="gs">{d.toLocaleDateString('it-IT', { weekday: 'short' })}</span>
+                          <span className="gn">{d.getDate()}</span>
+                          <span className="gs">{d.toLocaleDateString('it-IT', { month: 'short' })}</span>
+                          <span className="gc">{elenco.length} liberi</span>
                         </button>
                       )
                     })}
@@ -177,6 +183,11 @@ export default function Prenota() {
                         <strong>{specialita.nome}</strong> con <strong>{medico.nomeCompleto}</strong>,{' '}
                         {f.dataLunga(fascia.inizio)} dalle {f.ora(fascia.inizio)} alle {f.ora(fascia.fine)}
                       </div>
+                      {entro24Ore(fascia.inizio) && (
+                        <div className="avviso attenzione">
+                          Mancano meno di 24 ore a questa visita: dopo la conferma non potrai annullarla online.
+                        </div>
+                      )}
                       <div className="campo">
                         <label htmlFor="motivo">Motivo della visita (facoltativo)</label>
                         <textarea id="motivo" maxLength={300} value={motivo} onChange={(e) => setMotivo(e.target.value)}

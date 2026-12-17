@@ -56,8 +56,12 @@ export async function chiamaApi(percorso, { metodo = 'GET', corpo } = {}) {
 
   if (!risposta.ok) {
     if (risposta.status === 401 && percorso !== '/auth/login') suSessioneScaduta()
-    throw new ErroreApi(dati?.detail || MESSAGGI_PER_STATO[risposta.status] || 'Errore imprevisto',
-      risposta.status, dati?.errori)
+    // Se più campi non sono validi il messaggio li elenca tutti, così l'utente li corregge in una volta
+    const messaggiCampi = [...new Set(Object.values(dati?.errori ?? {}))]
+    const messaggio = messaggiCampi.length > 1
+      ? messaggiCampi.join('. ')
+      : dati?.detail || MESSAGGI_PER_STATO[risposta.status] || 'Errore imprevisto'
+    throw new ErroreApi(messaggio, risposta.status, dati?.errori)
   }
   return dati
 }

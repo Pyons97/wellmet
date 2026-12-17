@@ -23,6 +23,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.MonthDay;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -216,7 +217,7 @@ public class DatiDimostrativi implements CommandLineRunner {
         Paziente verdi = pazienti.save(new Paziente("paolo.verdi@example.com", pwdPazienti, "Paolo", "Verdi",
                 "VRDPLA78T10L219Q", LocalDate.of(1978, 12, 10), null));
 
-        // --- Disponibilità future (prossime due settimane, giorni feriali)
+        // --- Disponibilità future (prossime due settimane, giorni feriali non festivi)
         generaDisponibilita(ferri, oggi, LocalTime.of(9, 0), LocalTime.of(13, 0), 30);
         generaDisponibilita(bellini, oggi, LocalTime.of(14, 30), LocalTime.of(18, 30), 30);
         generaDisponibilita(santoro, oggi, LocalTime.of(9, 0), LocalTime.of(12, 0), 20);
@@ -310,7 +311,7 @@ public class DatiDimostrativi implements CommandLineRunner {
                                      LocalTime oraFine, int minuti) {
         List<FasciaOraria> nuove = new ArrayList<>();
         for (LocalDate giorno = dal; giorno.isBefore(dal.plusDays(15)); giorno = giorno.plusDays(1)) {
-            if (!giorni.contains(giorno.getDayOfWeek())) {
+            if (!giorni.contains(giorno.getDayOfWeek()) || isFestivo(giorno)) {
                 continue;
             }
             for (LocalDateTime t = giorno.atTime(oraInizio); !t.plusMinutes(minuti).isAfter(giorno.atTime(oraFine));
@@ -396,13 +397,33 @@ public class DatiDimostrativi implements CommandLineRunner {
         return (casuale.nextDouble() * 2 - 1) * ampiezza;
     }
 
-    private static boolean isFineSettimana(LocalDate giorno) {
-        return giorno.getDayOfWeek() == DayOfWeek.SATURDAY || giorno.getDayOfWeek() == DayOfWeek.SUNDAY;
+    /** Festività nazionali a data fissa, in cui il centro è chiuso. */
+    private static final Set<MonthDay> FESTIVITA_FISSE = Set.of(
+            MonthDay.of(1, 1), MonthDay.of(1, 6), MonthDay.of(4, 25), MonthDay.of(5, 1), MonthDay.of(6, 2),
+            MonthDay.of(8, 15), MonthDay.of(11, 1), MonthDay.of(12, 8), MonthDay.of(12, 25), MonthDay.of(12, 26));
+
+    private static boolean isFestivo(LocalDate giorno) {
+        return FESTIVITA_FISSE.contains(MonthDay.from(giorno)) || giorno.equals(pasqua(giorno.getYear()).plusDays(1));
+    }
+
+    /** Domenica di Pasqua nel calendario gregoriano (algoritmo di Meeus/Jones/Butcher): serve per il lunedì dell'Angelo. */
+    private static LocalDate pasqua(int anno) {
+        int a = anno % 19, b = anno / 100, c = anno % 100, d = b / 4, e = b % 4;
+        int f = (b + 8) / 25, g = (b - f + 1) / 3, h = (19 * a + b - d - g + 15) % 30;
+        int i = c / 4, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = (a + 11 * h + 22 * l) / 451;
+        int mese = (h + l - 7 * m + 114) / 31, giorno = (h + l - 7 * m + 114) % 31 + 1;
+        return LocalDate.of(anno, mese, giorno);
+    }
+
+    /** Giorni in cui il centro è chiuso: fine settimana e festività. */
+    private static boolean isChiuso(LocalDate giorno) {
+        return giorno.getDayOfWeek() == DayOfWeek.SATURDAY || giorno.getDayOfWeek() == DayOfWeek.SUNDAY
+                || isFestivo(giorno);
     }
 
     private static LocalDate giornoFeriale(LocalDate giorno) {
         LocalDate risultato = giorno;
-        while (isFineSettimana(risultato)) {
+        while (isChiuso(risultato)) {
             risultato = risultato.plusDays(1);
         }
         return risultato;
@@ -410,7 +431,7 @@ public class DatiDimostrativi implements CommandLineRunner {
 
     private static LocalDate giornoFerialePrecedente(LocalDate oggi) {
         LocalDate risultato = oggi.minusDays(1);
-        while (isFineSettimana(risultato)) {
+        while (isChiuso(risultato)) {
             risultato = risultato.minusDays(1);
         }
         return risultato;
