@@ -8,6 +8,123 @@ WellMet accompagna il paziente lungo tutto il percorso di cura:
 Project Work del corso di laurea in Informatica per le Aziende Digitali (L-31) – Tema 1 *La digitalizzazione dell'impresa*,
 traccia PW 16 *Sviluppo di una applicazione full-stack API-based per un'organizzazione del settore sanitario*.
 
+> **Per provare l'applicazione** sul proprio computer basta seguire la [guida all'avvio](#guida-allavvio):
+> servono solo Java e Node.js, e in circa dieci minuti l'applicazione è pronta con dati dimostrativi già caricati.
+
+## Guida all'avvio
+
+### 1. Cosa serve
+
+| Programma | Versione | Dove scaricarlo | Come verificare la versione |
+|---|---|---|---|
+| Java (JDK) | 17 o successiva | [Eclipse Temurin](https://adoptium.net/it/temurin/releases/) | `java -version` |
+| Node.js | 22 o successiva (oppure 20.19 e successive) | [nodejs.org](https://nodejs.org/it/download), versione LTS | `node -v` |
+
+- **Maven non va installato**: il progetto include il *Maven Wrapper* (`mvnw`), che al primo avvio scarica da solo
+  la versione di Maven corretta.
+- Il primo avvio richiede una **connessione a Internet**, per scaricare Maven e le librerie del progetto.
+- Dopo aver installato Java o Node.js **chiudere e riaprire il terminale**, così i nuovi comandi vengono riconosciuti.
+
+### 2. Scaricare il progetto
+
+- **Con Git**: `git clone https://github.com/Pyons97/wellmet.git`
+- **Senza Git**: nella pagina GitHub del progetto premere **Code → Download ZIP** ed estrarre l'archivio.
+
+### 3. Avviare il backend (primo terminale)
+
+Aprire un terminale nella cartella del progetto ed eseguire:
+
+```powershell
+# Windows (PowerShell o Prompt dei comandi)
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+```bash
+# macOS e Linux
+cd backend
+./mvnw spring-boot:run
+```
+
+Il primo avvio richiede qualche minuto. Il backend è pronto quando nel terminale compare la riga:
+
+```
+Dati dimostrativi caricati: 62 medici, 3 pazienti, ...
+```
+
+Lasciare aperto il terminale: chiudendolo si ferma anche il backend.
+
+### 4. Avviare il frontend (secondo terminale)
+
+Aprire un secondo terminale, sempre nella cartella del progetto, ed eseguire:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+`npm install` serve solo la prima volta. Il frontend è pronto quando compare `Local: http://localhost:5173/`.
+
+### 5. Aprire l'applicazione
+
+Aprire **http://localhost:5173** nel browser. Nella pagina di accesso tre pulsanti compilano email e password degli
+account dimostrativi (Mario Rossi, paziente; Dott.ssa Elena Ferri, cardiologa; Dott. Marco Bellini, diabetologo):
+basta sceglierne uno e premere **Accedi**. Tutti gli altri account sono elencati in [Account dimostrativi](#account-dimostrativi).
+
+La documentazione interattiva delle API (Swagger UI) è su **http://localhost:8080/swagger-ui.html**.
+
+### 6. Cosa provare in cinque minuti
+
+1. Accedere come **Mario Rossi**: la home riassume la prossima visita, gli ultimi referti e gli ultimi valori registrati.
+2. **Prenota una visita**: scegliere specialità, medico, giorno e orario, poi confermare. In **I miei appuntamenti**
+   la visita si può annullare online fino a 24 ore prima.
+3. **I miei referti**: aprire un referto e stamparlo o salvarlo in PDF.
+4. **Diario della salute**: registrare una pressione alta, ad esempio 165/100. Il valore viene segnalato fuori soglia.
+5. Uscire e accedere come **Dott.ssa Elena Ferri**:
+   - in **Avvisi** compare la misurazione appena registrata da Mario Rossi;
+   - nell'**Agenda** le visite già svolte hanno il pulsante **Scrivi referto**;
+   - in **I miei pazienti** la scheda di Mario Rossi mostra l'andamento dei parametri e permette di cambiare le soglie di allerta.
+
+### 7. Fermare l'applicazione
+
+Premere `Ctrl+C` in ciascuno dei due terminali. Il database è in memoria: a ogni riavvio del backend i dati tornano
+quelli dimostrativi e le modifiche fatte durante la prova si perdono.
+
+### Problemi comuni
+
+| Problema | Soluzione |
+|---|---|
+| `java` o `node` non è riconosciuto come comando, oppure manca `JAVA_HOME` | Installare il programma (punto 1) e riaprire il terminale. Per Java serve un JDK: l'installazione di Temurin su Windows può impostare `JAVA_HOME` da sola (opzione *Set JAVA_HOME variable*). |
+| In PowerShell il comando `mvnw.cmd` non viene trovato | Scriverlo con `.\` davanti: `.\mvnw.cmd spring-boot:run`. |
+| Su macOS o Linux compare `./mvnw: Permission denied` | Eseguire una volta `chmod +x mvnw` nella cartella `backend`. |
+| `Port 8080 was already in use` | La porta è occupata da un altro programma o da un backend già avviato: chiuderlo e riprovare. |
+| L'accesso viene rifiutato subito dopo l'avvio | Il backend sta ancora caricando i dati: attendere la riga `Dati dimostrativi caricati` e riprovare. |
+| L'applicazione mostra «Impossibile contattare il server» | Il backend non è avviato o si è fermato: controllare il primo terminale. |
+| Errori durante `npm install` o `npm run dev` | Verificare con `node -v` di avere Node.js 22 o successivo (oppure 20.19 e successive). |
+| La porta 5173 è occupata | Il frontend sceglie da solo la porta successiva: usare l'indirizzo mostrato nel terminale. |
+
+## Account dimostrativi
+
+| Ruolo | Email | Password |
+|---|---|---|
+| Paziente (iperteso in monitoraggio) | `mario.rossi@example.com` | `Paziente2026!` |
+| Paziente | `anna.bianchi@example.com` | `Paziente2026!` |
+| Paziente | `paolo.verdi@example.com` | `Paziente2026!` |
+| Cardiologa | `elena.ferri@centromedico.example` | `Medico2026!` |
+| Diabetologo | `marco.bellini@centromedico.example` | `Medico2026!` |
+| Dermatologa | `giulia.santoro@centromedico.example` | `Medico2026!` |
+| Medicina generale | `luca.moretti@centromedico.example` | `Medico2026!` |
+| Ortopedico | `andrea.gallo@centromedico.example` | `Medico2026!` |
+
+Gli altri medici del centro (62 in tutto, almeno due per ciascuna delle 30 specialità, dalla pediatria alla psichiatria)
+usano la stessa password `Medico2026!` e un'email nel formato `nome.cognome@centromedico.example`,
+ad esempio `valentina.amato@centromedico.example` (psichiatra). Dalla pagina di accesso ci si può anche registrare
+come nuovo paziente.
+
+Sono dati di fantasia, validi solo nell'ambiente di sviluppo. Le date sono calcolate rispetto al giorno di avvio,
+quindi l'agenda e il diario risultano sempre aggiornati.
+
 ## Funzionalità
 
 | Area paziente | Area medico |
@@ -43,50 +160,6 @@ traccia PW 16 *Sviluppo di una applicazione full-stack API-based per un'organizz
 - **Database**: H2 in memoria, creato all'avvio e popolato con dati dimostrativi (30 specialità con 62 medici, pazienti,
   visite, referti, 30 giorni di misurazioni). Per la produzione basta cambiare la sezione `spring.datasource` (es. PostgreSQL).
 
-## Requisiti
-
-- Java 17 o superiore e Maven 3.9+
-- Node.js 20 o superiore
-
-## Avvio
-
-In due terminali separati:
-
-```bash
-# 1. Backend (http://localhost:8080)
-cd backend
-mvn spring-boot:run
-```
-
-```bash
-# 2. Frontend (http://localhost:5173)
-cd frontend
-npm install
-npm run dev
-```
-
-Poi aprire **http://localhost:5173**.
-
-## Account dimostrativi
-
-| Ruolo | Email | Password |
-|---|---|---|
-| Paziente (iperteso in monitoraggio) | `mario.rossi@example.com` | `Paziente2026!` |
-| Paziente | `anna.bianchi@example.com` | `Paziente2026!` |
-| Paziente | `paolo.verdi@example.com` | `Paziente2026!` |
-| Cardiologa | `elena.ferri@centromedico.example` | `Medico2026!` |
-| Diabetologo | `marco.bellini@centromedico.example` | `Medico2026!` |
-| Dermatologa | `giulia.santoro@centromedico.example` | `Medico2026!` |
-| Medicina generale | `luca.moretti@centromedico.example` | `Medico2026!` |
-| Ortopedico | `andrea.gallo@centromedico.example` | `Medico2026!` |
-
-Gli altri medici del centro (62 in tutto, almeno due per ciascuna delle 30 specialità, dalla pediatria alla psichiatria)
-usano la stessa password `Medico2026!` e un'email nel formato `nome.cognome@centromedico.example`,
-ad esempio `valentina.amato@centromedico.example` (psichiatra).
-
-Sono dati di fantasia, validi solo nell'ambiente di sviluppo. Le date sono calcolate rispetto al giorno di avvio,
-quindi l'agenda e il diario risultano sempre aggiornati.
-
 ## Documentazione delle API
 
 Con il backend avviato:
@@ -109,7 +182,7 @@ nel pulsante **Authorize**.
 
 ```bash
 cd backend
-mvn test
+./mvnw test          # su Windows: .\mvnw.cmd test
 ```
 
 - `RegoleDominioTest` – test unitari delle regole di business (prenotazione, annullamento entro 24 ore, emissione del referto, soglie).

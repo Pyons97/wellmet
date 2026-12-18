@@ -5,7 +5,7 @@ sulla versione pubblicata nel repository.
 
 | Livello | Strumento | Cosa verifica | Esito |
 |---|---|---|---|
-| Test automatici | JUnit 5, MockMvc (`mvn test`) | Regole di dominio e API, con l'applicazione Spring completa | 19/19 superati |
+| Test automatici | JUnit 5, MockMvc (`./mvnw test`) | Regole di dominio e API, con l'applicazione Spring completa | 19/19 superati |
 | Collaudo end-to-end delle API | [`collaudo_api.py`](collaudo_api.py) | I flussi completi chiamando le API come il frontend, casi di errore compresi | 66/66 verifiche superate |
 | Collaudo della concorrenza | [`collaudo_concorrenza.py`](collaudo_concorrenza.py) | 12 prenotazioni simultanee della stessa fascia oraria | 1 riuscita, 11 rifiutate con 409 |
 | Collaudo funzionale dell'interfaccia | Browser (desktop e mobile) | Le pagine di paziente e medico, con le schermate in [`../screenshot`](../screenshot) | Superato |
@@ -16,7 +16,7 @@ Il dettaglio dei 19 casi di test, con il loro esito, è in [`test-automatici.md`
 
 ```bash
 cd backend
-mvn test
+./mvnw test          # su Windows: .\mvnw.cmd test
 ```
 
 ## 2. Collaudo end-to-end delle API
@@ -55,7 +55,7 @@ avviato, perché registrano un nuovo paziente e prenotano alcune fasce dei dati 
 attendere che nel terminale del backend compaia il messaggio `Dati dimostrativi caricati`.
 
 ```bash
-cd backend && mvn spring-boot:run        # in un primo terminale
+cd backend && ./mvnw spring-boot:run     # in un primo terminale (su Windows: .\mvnw.cmd spring-boot:run)
 python docs/collaudo/collaudo_api.py     # in un secondo terminale
 ```
 

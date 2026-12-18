@@ -1,0 +1,4 @@
+# Gli script del Maven Wrapper devono mantenere i fine riga del proprio sistema operativo,
+# altrimenti non si avviano: LF per macOS e Linux, CRLF per Windows.
+backend/mvnw      text eol=lf
+backend/mvnw.cmd  text eol=crlf
