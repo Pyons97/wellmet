@@ -81,10 +81,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -153,10 +167,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -222,10 +250,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       },
@@ -268,10 +310,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -298,10 +354,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       },
@@ -343,10 +413,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -411,10 +495,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -491,10 +589,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       },
@@ -539,10 +651,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "409": {
             "description": "Operazione non consentita dallo stato attuale dei dati",
@@ -597,10 +723,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -666,10 +806,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -821,7 +975,14 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -848,10 +1009,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -878,10 +1053,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -926,10 +1115,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -966,7 +1169,14 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -990,10 +1200,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -1020,10 +1244,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -1068,10 +1306,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -1129,10 +1381,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -1207,10 +1473,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -1268,10 +1548,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -1328,10 +1622,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -1379,7 +1687,14 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -1446,7 +1761,14 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -1480,7 +1802,14 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           }
         }
       }
@@ -1518,10 +1847,24 @@
             }
           },
           "401": {
-            "description": "Token JWT mancante, scaduto o non valido"
+            "description": "Token JWT mancante, scaduto o non valido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "403": {
-            "description": "L'utente non ha il ruolo richiesto"
+            "description": "L'utente non ha il ruolo richiesto",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
           },
           "404": {
             "description": "Risorsa inesistente o non accessibile all'utente",
@@ -2135,7 +2478,7 @@
       },
       "Problema": {
         "type": "object",
-        "description": "Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori",
+        "description": "Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori o, per 401 e 403, da ErroriSicurezza",
         "properties": {
           "type": {
             "type": "string",

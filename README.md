@@ -154,7 +154,7 @@ quindi l'agenda e il diario risultano sempre aggiornati.
   - `repository` – accesso ai dati con Spring Data JPA;
   - `service` – casi d'uso e transazioni;
   - `web` – controller REST, DTO e gestione centralizzata degli errori (formato *Problem Details*, RFC 9457);
-  - `security` – configurazione della sicurezza e emissione dei token.
+  - `security` – configurazione della sicurezza, emissione dei token e risposte 401/403 nello stesso formato *Problem Details*.
 - **Frontend** (`frontend/`): React 19 con React Router e Chart.js, costruito con Vite. In sviluppo le chiamate a `/api`
   sono inoltrate al backend.
 - **Database**: H2 in memoria, creato all'avvio e popolato con dati dimostrativi (30 specialità con 62 medici, pazienti,

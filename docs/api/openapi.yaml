@@ -55,8 +55,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -100,8 +108,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -145,8 +161,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
     post:
       tags:
       - 3. Area paziente
@@ -175,8 +199,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/paziente/appuntamenti:
     get:
       tags:
@@ -194,8 +226,16 @@ paths:
                   $ref: "#/components/schemas/AppuntamentoDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
     post:
       tags:
       - 3. Area paziente
@@ -222,8 +262,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -264,8 +312,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -314,8 +370,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
     post:
       tags:
       - 4. Area medico
@@ -345,8 +409,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "409":
           description: Operazione non consentita dallo stato attuale dei dati
           content:
@@ -381,8 +453,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -424,8 +504,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -520,6 +608,10 @@ paths:
                   $ref: "#/components/schemas/SpecializzazioneDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/paziente/soglie:
     get:
       tags:
@@ -537,8 +629,16 @@ paths:
                   $ref: "#/components/schemas/SogliaDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/paziente/referti:
     get:
       tags:
@@ -556,8 +656,16 @@ paths:
                   $ref: "#/components/schemas/RefertoDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/paziente/referti/{id}:
     get:
       tags:
@@ -586,8 +694,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -611,6 +727,10 @@ paths:
                   $ref: "#/components/schemas/TipoParametroDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medico/riepilogo:
     get:
       tags:
@@ -626,8 +746,16 @@ paths:
                 $ref: "#/components/schemas/RiepilogoMedicoDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medico/pazienti:
     get:
       tags:
@@ -645,8 +773,16 @@ paths:
                   $ref: "#/components/schemas/PazienteSintesiDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medico/pazienti/{id}:
     get:
       tags:
@@ -675,8 +811,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -713,8 +857,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -764,8 +916,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -802,8 +962,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medico/agenda:
     get:
       tags:
@@ -840,8 +1008,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medici:
     get:
       tags:
@@ -872,6 +1048,10 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medici/{id}/fasce-libere:
     get:
       tags:
@@ -915,6 +1095,10 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -936,6 +1120,10 @@ paths:
                 $ref: "#/components/schemas/UtenteDto"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
   /api/medico/fasce/{id}:
     delete:
       tags:
@@ -960,8 +1148,16 @@ paths:
                 $ref: "#/components/schemas/Problema"
         "401":
           description: "Token JWT mancante, scaduto o non valido"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "403":
           description: L'utente non ha il ruolo richiesto
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problema"
         "404":
           description: Risorsa inesistente o non accessibile all'utente
           content:
@@ -1399,7 +1595,8 @@ components:
           type: string
     Problema:
       type: object
-      description: Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori
+      description: "Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori\
+        \ o, per 401 e 403, da ErroriSicurezza"
       properties:
         type:
           type: string

@@ -1,9 +1,12 @@
 package it.wellmet.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -94,10 +97,25 @@ class ApiIntegrazioneTest {
     }
 
     @Test
-    @DisplayName("Autorizzazione: senza token 401, un paziente nell'area medico 403")
+    @DisplayName("Autorizzazione: senza token o con token non valido 401, un paziente nell'area medico 403, in formato Problem Details")
     void autorizzazione() throws Exception {
-        mvc.perform(get("/api/paziente/appuntamenti")).andExpect(status().isUnauthorized());
-        mvc.perform(conToken(get("/api/medico/agenda"), token(ROSSI))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/paziente/appuntamenti"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(header().string(HttpHeaders.WWW_AUTHENTICATE, startsWith("Bearer")))
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.title").value("Accesso richiesto"))
+                .andExpect(jsonPath("$.instance").value("/api/paziente/appuntamenti"));
+        mvc.perform(conToken(get("/api/paziente/appuntamenti"), "token-manomesso"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.title").value("Accesso richiesto"));
+        mvc.perform(conToken(get("/api/medico/agenda"), token(ROSSI)))
+                .andExpect(status().isForbidden())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(403))
+                .andExpect(jsonPath("$.title").value("Accesso negato"))
+                .andExpect(jsonPath("$.detail").value("Non hai i permessi per questa operazione"));
         mvc.perform(conToken(get("/api/paziente/appuntamenti"), token(FERRI))).andExpect(status().isForbidden());
     }
 

@@ -50,7 +50,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filtriSicurezza(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filtriSicurezza(HttpSecurity http, ErroriSicurezza errori) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable) // nessun cookie di sessione: il CSRF non si applica
                 .cors(Customizer.withDefaults())
@@ -61,7 +61,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/paziente/**").hasRole("PAZIENTE")
                         .requestMatchers("/api/medico/**").hasRole("MEDICO")
                         .anyRequest().authenticated())
-                .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertitoreRuoli())));
+                // 401 e 403 nel formato Problem Details, come gli errori prodotti dai controller
+                .exceptionHandling(e -> e.authenticationEntryPoint(errori).accessDeniedHandler(errori))
+                .oauth2ResourceServer(oauth -> oauth
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(convertitoreRuoli()))
+                        .authenticationEntryPoint(errori)
+                        .accessDeniedHandler(errori));
         return http.build();
     }
 

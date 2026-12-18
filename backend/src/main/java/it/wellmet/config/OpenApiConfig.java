@@ -50,7 +50,8 @@ public class OpenApiConfig {
 
     /**
      * Documenta su ogni operazione le risposte di errore che l'API può restituire, così chi la integra
-     * conosce in anticipo i casi da gestire. Le regole seguono la configurazione di sicurezza e GestoreErrori.
+     * conosce in anticipo i casi da gestire. Le regole seguono la configurazione di sicurezza, GestoreErrori
+     * ed ErroriSicurezza.
      */
     @Bean
     public OpenApiCustomizer risposteDiErrore() {
@@ -71,12 +72,12 @@ public class OpenApiConfig {
             risposte.addApiResponse("400", problema("Dati non validi: il dettaglio indica cosa correggere"));
         }
         if (!pubblica) {
-            risposte.addApiResponse("401", new ApiResponse().description("Token JWT mancante, scaduto o non valido"));
+            risposte.addApiResponse("401", problema("Token JWT mancante, scaduto o non valido"));
         } else if (chiave.equals("POST /api/auth/login")) {
             risposte.addApiResponse("401", problema("Email o password non corretti"));
         }
         if (percorso.startsWith("/api/paziente/") || percorso.startsWith("/api/medico/")) {
-            risposte.addApiResponse("403", new ApiResponse().description("L'utente non ha il ruolo richiesto"));
+            risposte.addApiResponse("403", problema("L'utente non ha il ruolo richiesto"));
         }
         if (percorso.contains("{") || chiave.equals("POST /api/paziente/appuntamenti")) {
             risposte.addApiResponse("404", problema("Risorsa inesistente o non accessibile all'utente"));
@@ -94,7 +95,7 @@ public class OpenApiConfig {
 
     private static Schema<?> schemaProblema() {
         return new ObjectSchema()
-                .description("Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori")
+                .description("Errore nel formato Problem Details (RFC 9457) prodotto da GestoreErrori o, per 401 e 403, da ErroriSicurezza")
                 .addProperty("type", new StringSchema().example("about:blank"))
                 .addProperty("title", new StringSchema().example("Operazione non consentita"))
                 .addProperty("status", new IntegerSchema().example(409))

@@ -24,7 +24,7 @@ con dati dimostrativi incluso) e chiamano le API con MockMvc, eseguendo un vero 
 
 | # | Caso di test | Metodo | Esito |
 |---|---|---|---|
-| 1 | Autorizzazione: senza token 401, un paziente nell'area medico 403 | `autorizzazione` | superato |
+| 1 | Autorizzazione: senza token o con token non valido 401, un paziente nell'area medico 403, in formato Problem Details | `autorizzazione` | superato |
 | 2 | Documentazione OpenAPI pubblica, con le risposte di errore di ogni operazione | `documentazioneApi` | superato |
 | 3 | Referto: il medico chiude la visita svolta e il paziente lo trova tra i suoi referti | `emissioneReferto` | superato |
 | 4 | Soglie: il medico le aggiorna e il paziente le vede come obiettivi | `aggiornamentoSoglie` | superato |
