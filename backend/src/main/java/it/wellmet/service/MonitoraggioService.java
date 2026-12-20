@@ -26,8 +26,10 @@ import it.wellmet.web.dto.SogliaDto;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.context.ApplicationEventPublisher;
@@ -167,6 +169,13 @@ public class MonitoraggioService {
         Paziente paziente = pazienti.getReferenceById(pazienteId);
         Map<TipoParametro, SogliaAllerta> esistenti = soglie.findByMedicoIdAndPazienteId(medicoId, pazienteId).stream()
                 .collect(Collectors.toMap(SogliaAllerta::getTipo, Function.identity()));
+        Set<TipoParametro> indicati = EnumSet.noneOf(TipoParametro.class);
+        for (SogliaDto s : nuove) {
+            if (!indicati.add(s.tipo())) {
+                throw new DatiNonValidiException("Il parametro " + s.tipo().getEtichetta().toLowerCase()
+                        + " compare più di una volta: indica una sola soglia per parametro");
+            }
+        }
 
         for (SogliaDto s : nuove) {
             SogliaAllerta esistente = esistenti.get(s.tipo());

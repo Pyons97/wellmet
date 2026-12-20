@@ -59,6 +59,9 @@ public class SogliaAllerta {
         if (nuovoMinimo == null && nuovoMassimo == null) {
             throw new DatiNonValidiException("Indicare almeno un limite (minimo o massimo) per " + tipo.getEtichetta());
         }
+        if (nonNumerico(nuovoMinimo) || nonNumerico(nuovoMassimo)) {
+            throw new DatiNonValidiException("I limiti di " + tipo.getEtichetta() + " devono essere numeri validi");
+        }
         if (nuovoMinimo != null && nuovoMassimo != null && nuovoMinimo >= nuovoMassimo) {
             throw new DatiNonValidiException("Per " + tipo.getEtichetta() + " il minimo deve essere inferiore al massimo");
         }
@@ -81,6 +84,10 @@ public class SogliaAllerta {
                     tipo.getEtichetta(), formatta(valore), tipo.getUnita(), formatta(minimo), tipo.getUnita()));
         }
         return Optional.empty();
+    }
+
+    private static boolean nonNumerico(Double valore) {
+        return valore != null && !Double.isFinite(valore);
     }
 
     private static String formatta(double numero) {

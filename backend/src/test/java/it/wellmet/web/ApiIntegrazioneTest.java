@@ -97,7 +97,8 @@ class ApiIntegrazioneTest {
     }
 
     @Test
-    @DisplayName("Autorizzazione: senza token o con token non valido 401, un paziente nell'area medico 403, in formato Problem Details")
+    @DisplayName("Autorizzazione ed errori: senza token o con token non valido 401, un paziente nell'area medico 403, "
+            + "un indirizzo inesistente 404, sempre in formato Problem Details")
     void autorizzazione() throws Exception {
         mvc.perform(get("/api/paziente/appuntamenti"))
                 .andExpect(status().isUnauthorized())
@@ -117,10 +118,14 @@ class ApiIntegrazioneTest {
                 .andExpect(jsonPath("$.title").value("Accesso negato"))
                 .andExpect(jsonPath("$.detail").value("Non hai i permessi per questa operazione"));
         mvc.perform(conToken(get("/api/paziente/appuntamenti"), token(FERRI))).andExpect(status().isForbidden());
+        mvc.perform(conToken(get("/api/indirizzo-inesistente"), token(ROSSI)))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.title").value("Risorsa non trovata"));
     }
 
     @Test
-    @DisplayName("Registrazione di un nuovo paziente e rifiuto di un'email già usata")
+    @DisplayName("Registrazione di un nuovo paziente, rifiuto di un'email già usata e di una password troppo lunga")
     void registrazione() throws Exception {
         String corpo = """
                 {"nome":"Laura","cognome":"Neri","email":"laura.neri@example.com","password":"Password123",
@@ -130,6 +135,14 @@ class ApiIntegrazioneTest {
                 .andExpect(jsonPath("$.utente.ruolo").value("PAZIENTE"));
         mvc.perform(post("/api/auth/registrazione").contentType(MediaType.APPLICATION_JSON).content(corpo))
                 .andExpect(status().isConflict());
+
+        // 40 lettere accentate sono 80 byte: oltre il limite di BCrypt anche se i caratteri sono meno di 72
+        String passwordAccentata = corpo.replace("laura.neri@", "laura.neri2@").replace("NRELRA90A41F205X", "NRELRA90A41F205Y")
+                .replace("Password123", "è".repeat(40));
+        mvc.perform(post("/api/auth/registrazione").contentType(MediaType.APPLICATION_JSON).content(passwordAccentata))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.detail").value(startsWith("La password è troppo lunga")));
     }
 
     @Test
@@ -222,7 +235,7 @@ class ApiIntegrazioneTest {
     }
 
     @Test
-    @DisplayName("Soglie: il medico le aggiorna e il paziente le vede come obiettivi")
+    @DisplayName("Soglie: il medico le aggiorna e il paziente le vede come obiettivi; un parametro ripetuto è rifiutato")
     void aggiornamentoSoglie() throws Exception {
         String tokenFerri = token(FERRI);
         Long bianchi = idPaziente(tokenFerri, "Bianchi");
@@ -236,6 +249,12 @@ class ApiIntegrazioneTest {
         mvc.perform(conToken(get("/api/paziente/soglie"), token(BIANCHI)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].medico").value("Dott.ssa Elena Ferri"));
+
+        mvc.perform(conToken(put("/api/medico/pazienti/" + bianchi + "/soglie"), tokenFerri)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("[{\"tipo\":\"PESO\",\"massimo\":90},{\"tipo\":\"PESO\",\"massimo\":95}]"))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
     }
 
     @Test

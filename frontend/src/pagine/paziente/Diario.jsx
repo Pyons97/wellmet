@@ -15,9 +15,22 @@ function intervallo({ minimo, massimo }) {
   return minimo != null ? `almeno ${f.numero(minimo)}` : `non oltre ${f.numero(massimo)}`
 }
 
+/** Stesso controllo del backend: un numero compreso nell'intervallo plausibile del parametro. */
+function controllaValore(tipo, valore, parametri) {
+  const p = parametri?.find((x) => x.codice === tipo)
+  const nome = p ? p.etichetta.toLowerCase() : 'il valore'
+  if (!Number.isFinite(valore)) return `Inserisci un numero valido per ${nome}`
+  if (p && (valore < p.minimoPlausibile || valore > p.massimoPlausibile)) {
+    return `Il valore inserito per ${nome} non è plausibile: deve essere compreso tra `
+      + `${f.numero(p.minimoPlausibile)} e ${f.numero(p.massimoPlausibile)} ${p.unita}`
+  }
+  return null
+}
+
 export default function Diario() {
   const misurazioni = useDati('/paziente/misurazioni')
   const soglie = useDati('/paziente/soglie')
+  const parametri = useDati('/parametri')
   const [selezionato, setSelezionato] = useState(null)
   const [modulo, setModulo] = useState(nuovoModulo)
   const [errore, setErrore] = useState(null)
@@ -36,15 +49,22 @@ export default function Diario() {
     e.preventDefault()
     setErrore(null)
     setEsito(null)
-    setInvio(true)
     const g = gruppoDi(modulo.gruppo)
-    const valori = pressione ? [modulo.valore, modulo.valore2] : [modulo.valore]
+    const valori = (pressione ? [modulo.valore, modulo.valore2] : [modulo.valore])
+      .map((v) => Number(String(v).replace(',', '.')))
+    // Tutti i valori sono controllati prima dell'invio: della pressione non deve restare salvata solo la massima
+    const nonValido = valori.map((v, i) => controllaValore(g.tipi[i], v, parametri.dati)).find(Boolean)
+    if (nonValido) {
+      setErrore(nonValido)
+      return
+    }
+    setInvio(true)
     try {
       const salvate = []
       for (let i = 0; i < valori.length; i++) {
         salvate.push(await api.post('/paziente/misurazioni', {
           tipo: g.tipi[i],
-          valore: Number(String(valori[i]).replace(',', '.')),
+          valore: valori[i],
           rilevataIl: modulo.quando,
           note: modulo.note,
         }))

@@ -133,6 +133,15 @@ function Soglie({ pazienteId }) {
     const daInviare = parametri.dati
       .map((p) => ({ tipo: p.codice, minimo: comeNumero(valori[p.codice]?.minimo), massimo: comeNumero(valori[p.codice]?.massimo) }))
       .filter((s) => esistenti.has(s.tipo) || s.minimo != null || s.massimo != null)
+    // Un testo non numerico diventerebbe un campo vuoto: meglio segnalarlo che salvare una soglia diversa
+    const nonNumerico = (v) => v != null && !Number.isFinite(v)
+    const errata = daInviare.find((s) => nonNumerico(s.minimo) || nonNumerico(s.massimo))
+    if (errata) {
+      const etichetta = parametri.dati.find((p) => p.codice === errata.tipo).etichetta
+      setErrore(`Per ${etichetta.toLowerCase()} inserisci numeri validi, ad esempio 90 oppure 37,5`)
+      setInvio(false)
+      return
+    }
     try {
       await api.put(`/medico/pazienti/${pazienteId}/soglie`, daInviare)
       setEsito('Soglie salvate. Le prossime misurazioni del paziente saranno confrontate con questi valori.')

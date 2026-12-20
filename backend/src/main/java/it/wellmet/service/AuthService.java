@@ -3,6 +3,7 @@ package it.wellmet.service;
 import it.wellmet.domain.Paziente;
 import it.wellmet.domain.Utente;
 import it.wellmet.exception.CredenzialiNonValideException;
+import it.wellmet.exception.DatiNonValidiException;
 import it.wellmet.exception.OperazioneNonConsentitaException;
 import it.wellmet.exception.RisorsaNonTrovataException;
 import it.wellmet.repository.PazienteRepository;
@@ -12,6 +13,7 @@ import it.wellmet.web.dto.LoginRequest;
 import it.wellmet.web.dto.LoginResponse;
 import it.wellmet.web.dto.RegistrazioneRequest;
 import it.wellmet.web.dto.UtenteDto;
+import java.nio.charset.StandardCharsets;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +21,9 @@ import org.springframework.transaction.annotation.Transactional;
 /** Autenticazione degli utenti e registrazione di nuovi pazienti. */
 @Service
 public class AuthService {
+
+    /** BCrypt considera al massimo 72 byte: le lettere accentate e i simboli ne occupano più di uno. */
+    private static final int BYTE_MASSIMI_PASSWORD = 72;
 
     private final UtenteRepository utenti;
     private final PazienteRepository pazienti;
@@ -46,6 +51,10 @@ public class AuthService {
     public LoginResponse registraPaziente(RegistrazioneRequest r) {
         if (utenti.existsByEmailIgnoreCase(r.email().trim())) {
             throw new OperazioneNonConsentitaException("Esiste già un account registrato con questa email");
+        }
+        if (r.password().getBytes(StandardCharsets.UTF_8).length > BYTE_MASSIMI_PASSWORD) {
+            throw new DatiNonValidiException(
+                    "La password è troppo lunga: con lettere accentate o simboli il limite scende sotto i 72 caratteri");
         }
         if (pazienti.existsByCodiceFiscaleIgnoreCase(r.codiceFiscale().trim())) {
             throw new OperazioneNonConsentitaException("Esiste già un paziente registrato con questo codice fiscale");

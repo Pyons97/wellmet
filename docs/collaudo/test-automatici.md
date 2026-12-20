@@ -24,13 +24,13 @@ con dati dimostrativi incluso) e chiamano le API con MockMvc, eseguendo un vero 
 
 | # | Caso di test | Metodo | Esito |
 |---|---|---|---|
-| 1 | Autorizzazione: senza token o con token non valido 401, un paziente nell'area medico 403, in formato Problem Details | `autorizzazione` | superato |
+| 1 | Autorizzazione ed errori: senza token o con token non valido 401, un paziente nell'area medico 403, un indirizzo inesistente 404, sempre in formato Problem Details | `autorizzazione` | superato |
 | 2 | Documentazione OpenAPI pubblica, con le risposte di errore di ogni operazione | `documentazioneApi` | superato |
 | 3 | Referto: il medico chiude la visita svolta e il paziente lo trova tra i suoi referti | `emissioneReferto` | superato |
-| 4 | Soglie: il medico le aggiorna e il paziente le vede come obiettivi | `aggiornamentoSoglie` | superato |
+| 4 | Soglie: il medico le aggiorna e il paziente le vede come obiettivi; un parametro ripetuto è rifiutato | `aggiornamentoSoglie` | superato |
 | 5 | Login: credenziali corrette restituiscono un token, quelle errate 401 | `login` | superato |
 | 6 | Riservatezza: un medico non vede i dati di un paziente che non ha in cura | `relazioneDiCura` | superato |
-| 7 | Registrazione di un nuovo paziente e rifiuto di un'email già usata | `registrazione` | superato |
+| 7 | Registrazione di un nuovo paziente, rifiuto di un'email già usata e di una password troppo lunga | `registrazione` | superato |
 | 8 | Monitoraggio: una misurazione fuori soglia genera un avviso per il medico curante | `avvisoFuoriSoglia` | superato |
 | 9 | Prenotazione: la fascia diventa occupata e non può essere prenotata da un altro paziente | `prenotazione` | superato |
 | 10 | Monitoraggio: un valore non plausibile viene rifiutato | `valoreNonPlausibile` | superato |
