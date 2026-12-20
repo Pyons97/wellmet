@@ -6,7 +6,7 @@ spring:
     name: wellmet
   datasource:
     # Database H2 in memoria: si crea all'avvio e viene popolato con dati dimostrativi.
-    # In produzione si sostituirebbe con PostgreSQL cambiando solo questa sezione.
+    # In produzione si sostituirebbe con PostgreSQL: driver nel pom.xml e configurazione, senza modificare il codice Java.
     url: jdbc:h2:mem:wellmet;DB_CLOSE_DELAY=-1
     username: sa
     password:

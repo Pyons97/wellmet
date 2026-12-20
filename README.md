@@ -17,8 +17,8 @@ traccia PW 16 *Sviluppo di una applicazione full-stack API-based per un'organizz
 
 | Programma | Versione | Dove scaricarlo | Come verificare la versione |
 |---|---|---|---|
-| Java (JDK) | 17 o successiva | [Eclipse Temurin](https://adoptium.net/it/temurin/releases/) | `java -version` |
-| Node.js | 22 o successiva (oppure 20.19 e successive) | [nodejs.org](https://nodejs.org/it/download), versione LTS | `node -v` |
+| Java (JDK) | dalla 17 alla 25 | [Eclipse Temurin](https://adoptium.net/temurin/releases/), pacchetto JDK | `java -version` |
+| Node.js | 22.12 o successiva (oppure 20.19 o successiva della serie 20) | [nodejs.org](https://nodejs.org/it/download), versione LTS | `node -v` |
 
 - **Maven non va installato**: il progetto include il *Maven Wrapper* (`mvnw`), che al primo avvio scarica da solo
   la versione di Maven corretta.
@@ -29,6 +29,9 @@ traccia PW 16 *Sviluppo di una applicazione full-stack API-based per un'organizz
 
 - **Con Git**: `git clone https://github.com/Pyons97/wellmet.git`
 - **Senza Git**: nella pagina GitHub del progetto premere **Code → Download ZIP** ed estrarre l'archivio.
+
+La *cartella del progetto* citata nei passi seguenti è quella che contiene `backend` e `frontend`: si chiama `wellmet`
+se scaricata con Git, `wellmet-main` se scaricata come ZIP.
 
 ### 3. Avviare il backend (primo terminale)
 
@@ -83,7 +86,8 @@ La documentazione interattiva delle API (Swagger UI) è su **http://localhost:80
 4. **Diario della salute**: registrare una pressione alta, ad esempio 165/100. Il valore viene segnalato fuori soglia.
 5. Uscire e accedere come **Dott.ssa Elena Ferri**:
    - in **Avvisi** compare la misurazione appena registrata da Mario Rossi;
-   - nell'**Agenda** le visite già svolte hanno il pulsante **Scrivi referto**;
+   - nell'**Agenda** le visite già svolte e ancora da refertare hanno il pulsante **Scrivi referto** (con **← Precedente**
+     si vedono anche quelle della settimana prima);
    - in **I miei pazienti** la scheda di Mario Rossi mostra l'andamento dei parametri e permette di cambiare le soglie di allerta.
 
 ### 7. Fermare l'applicazione
@@ -98,10 +102,12 @@ quelli dimostrativi e le modifiche fatte durante la prova si perdono.
 | `java` o `node` non è riconosciuto come comando, oppure manca `JAVA_HOME` | Installare il programma (punto 1) e riaprire il terminale. Per Java serve un JDK: l'installazione di Temurin su Windows può impostare `JAVA_HOME` da sola (opzione *Set JAVA_HOME variable*). |
 | In PowerShell il comando `mvnw.cmd` non viene trovato | Scriverlo con `.\` davanti: `.\mvnw.cmd spring-boot:run`. |
 | Su macOS o Linux compare `./mvnw: Permission denied` | Eseguire una volta `chmod +x mvnw` nella cartella `backend`. |
+| Con Java 25, all'avvio del backend compaiono alcune righe `WARNING` su `sun.misc.Unsafe` | Sono avvisi di Maven, non errori: si possono ignorare, l'avvio prosegue normalmente. |
 | `Port 8080 was already in use` | La porta è occupata da un altro programma o da un backend già avviato: chiuderlo e riprovare. |
 | L'accesso viene rifiutato subito dopo l'avvio | Il backend sta ancora caricando i dati: attendere la riga `Dati dimostrativi caricati` e riprovare. |
-| L'applicazione mostra «Impossibile contattare il server» | Il backend non è avviato o si è fermato: controllare il primo terminale. |
-| Errori durante `npm install` o `npm run dev` | Verificare con `node -v` di avere Node.js 22 o successivo (oppure 20.19 e successive). |
+| L'applicazione mostra «Impossibile contattare il server» | Il backend non è avviato, sta ancora partendo o si è fermato: controllare il primo terminale. |
+| In PowerShell `npm` si ferma con «L'esecuzione di script è disabilitata nel sistema in uso» | Scrivere `npm.cmd` al posto di `npm` (`npm.cmd install`, poi `npm.cmd run dev`) oppure usare il Prompt dei comandi. |
+| Altri errori durante `npm install` o `npm run dev` | Verificare con `node -v` di avere Node.js 22.12 o successivo (oppure 20.19 o successivo della serie 20). |
 | La porta 5173 è occupata | Il frontend sceglie da solo la porta successiva: usare l'indirizzo mostrato nel terminale. |
 
 ## Account dimostrativi
@@ -158,7 +164,9 @@ quindi l'agenda e il diario risultano sempre aggiornati.
 - **Frontend** (`frontend/`): React 19 con React Router e Chart.js, costruito con Vite. In sviluppo le chiamate a `/api`
   sono inoltrate al backend.
 - **Database**: H2 in memoria, creato all'avvio e popolato con dati dimostrativi (30 specialità con 62 medici, pazienti,
-  visite, referti, 30 giorni di misurazioni). Per la produzione basta cambiare la sezione `spring.datasource` (es. PostgreSQL).
+  visite, referti, 30 giorni di misurazioni). Per la produzione si può passare
+  a un altro database relazionale, ad esempio PostgreSQL, aggiungendone il driver e cambiando la configurazione,
+  senza modificare il codice Java.
 
 ## Documentazione delle API
 

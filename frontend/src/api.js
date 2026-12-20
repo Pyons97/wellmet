@@ -25,6 +25,8 @@ export const token = {
   cancella: () => sessionStorage.removeItem(CHIAVE_TOKEN),
 }
 
+const SERVER_NON_RAGGIUNGIBILE = 'Impossibile contattare il server: controlla che il backend sia avviato'
+
 const MESSAGGI_PER_STATO = {
   400: 'Dati non validi',
   401: 'Sessione scaduta: accedi di nuovo',
@@ -32,6 +34,10 @@ const MESSAGGI_PER_STATO = {
   404: 'Elemento non trovato',
   409: 'Operazione non consentita',
   500: 'Errore del server: riprova tra qualche istante',
+  // Risposte del proxy quando il backend è spento o non risponde
+  502: SERVER_NON_RAGGIUNGIBILE,
+  503: SERVER_NON_RAGGIUNGIBILE,
+  504: SERVER_NON_RAGGIUNGIBILE,
 }
 
 export async function chiamaApi(percorso, { metodo = 'GET', corpo } = {}) {
@@ -48,7 +54,7 @@ export async function chiamaApi(percorso, { metodo = 'GET', corpo } = {}) {
       body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
     })
   } catch {
-    throw new ErroreApi('Impossibile contattare il server: controlla che il backend sia avviato', 0)
+    throw new ErroreApi(SERVER_NON_RAGGIUNGIBILE, 0)
   }
 
   if (risposta.status === 204) return null
