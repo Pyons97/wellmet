@@ -52,7 +52,7 @@ che invita a scegliere un altro orario. Output in [`esito-collaudo-concorrenza.t
 
 Gli script richiedono solo Python 3.10 o successivo, senza librerie esterne. Vanno eseguiti su un backend appena
 avviato, perché registrano un nuovo paziente e prenotano alcune fasce dei dati dimostrativi. Prima di lanciarli
-attendere che nel terminale del backend compaia il messaggio `Dati dimostrativi caricati`.
+attendere che il terminale del backend smetta di scorrere: le ultime righe sono due avvisi `WARN` di SpringDoc.
 
 ```bash
 cd backend && ./mvnw spring-boot:run     # in un primo terminale (su Windows: .\mvnw.cmd spring-boot:run)

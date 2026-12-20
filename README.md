@@ -49,11 +49,14 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-Il primo avvio richiede qualche minuto. Il backend è pronto quando nel terminale compare la riga:
+Il primo avvio richiede qualche minuto. Il backend è pronto quando il terminale smette di scorrere e le ultime righe
+sono due avvisi `WARN` di SpringDoc, simili a questo:
 
 ```
-Dati dimostrativi caricati: 62 medici, 3 pazienti, ...
+... WARN ... SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, ...
 ```
+
+Non sono errori: ricordano soltanto che la documentazione delle API è attiva, e si possono ignorare.
 
 Lasciare aperto il terminale: chiudendolo si ferma anche il backend.
 
@@ -104,7 +107,7 @@ quelli dimostrativi e le modifiche fatte durante la prova si perdono.
 | Su macOS o Linux compare `./mvnw: Permission denied` | Eseguire una volta `chmod +x mvnw` nella cartella `backend`. |
 | Con Java 25, all'avvio del backend compaiono alcune righe `WARNING` su `sun.misc.Unsafe` | Sono avvisi di Maven, non errori: si possono ignorare, l'avvio prosegue normalmente. |
 | `Port 8080 was already in use` | La porta è occupata da un altro programma o da un backend già avviato: chiuderlo e riprovare. |
-| L'accesso viene rifiutato subito dopo l'avvio | Il backend sta ancora caricando i dati: attendere la riga `Dati dimostrativi caricati` e riprovare. |
+| L'accesso viene rifiutato subito dopo l'avvio | Il backend sta ancora caricando i dati: attendere che compaiano gli avvisi `WARN` di SpringDoc (punto 3) e riprovare. |
 | L'applicazione mostra «Impossibile contattare il server» | Il backend non è avviato, sta ancora partendo o si è fermato: controllare il primo terminale. |
 | In PowerShell `npm` si ferma con «L'esecuzione di script è disabilitata nel sistema in uso» | Scrivere `npm.cmd` al posto di `npm` (`npm.cmd install`, poi `npm.cmd run dev`) oppure usare il Prompt dei comandi. |
 | Altri errori durante `npm install` o `npm run dev` | Verificare con `node -v` di avere Node.js 22.12 o successivo (oppure 20.19 o successivo della serie 20). |
